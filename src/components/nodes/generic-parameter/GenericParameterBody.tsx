@@ -92,7 +92,8 @@ export const GenericParameterBody = ({ node, template }: GenericParameterBodyPro
                         x: x + 8,
                         y: y + 8,
                     },
-                    isSticky: false
+                    isSticky: false,
+                    anchor: 'center'
                 },
                 context: {
                     type: 'port',

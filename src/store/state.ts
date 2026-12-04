@@ -72,7 +72,9 @@ export type NodesAppState = {
             isComponentLibraryOpen: boolean
             isParameterLibraryOpen: boolean
             isDocumentControlsOpen: boolean
+            isDocumentInfoOpen: boolean
             isAgentOpen: boolean
+            isTestsOpen: boolean
         }
         model: {
             selection: {
@@ -413,7 +415,8 @@ export const initialState: NodesAppState = {
             enableProfileButton: true,
             enableSignUpButton: false,
             enableAgentButton: false,
-            enableClusters: false
+            enableClusters: false,
+            enableUnitTests: false
         },
         flags: {
             isEditable: true,
@@ -442,7 +445,9 @@ export const initialState: NodesAppState = {
             isComponentLibraryOpen: false,
             isParameterLibraryOpen: false,
             isDocumentControlsOpen: false,
-            isAgentOpen: false
+            isDocumentInfoOpen: false,
+            isAgentOpen: false,
+            isTestsOpen: false
         },
         model: {
             mode: 'default',
@@ -536,7 +541,8 @@ export const initialState: NodesAppState = {
         interface: {
             agent: null,
             controls: React.createRef<HTMLDivElement>(),
-            versions: React.createRef<HTMLDivElement>()
+            versions: React.createRef<HTMLDivElement>(),
+            tests: null
         }
     },
     callbacks: {}

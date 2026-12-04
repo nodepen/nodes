@@ -45,6 +45,7 @@ const ValueList = ({ id, template }: ValueListProps) => {
         //                 y: y + 8,
         //             },
         //             isSticky: false,
+        //             anchor: 'center'
         //         },
         //         context: {
         //             type: 'node-template-summary',

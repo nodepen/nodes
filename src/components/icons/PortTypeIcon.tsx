@@ -57,7 +57,8 @@ export const PortTypeIcon = ({ position, r = 20, typeName }: PortTypeIconProps):
                         x: cx,
                         y: cy + ((height / -2) - 10)
                     },
-                    isSticky: true
+                    isSticky: true,
+                    anchor: 'center'
                 },
                 context: {
                     type: 'generic-text',

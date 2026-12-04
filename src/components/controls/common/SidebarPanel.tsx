@@ -1,68 +1,81 @@
-import { useDocumentRef, useImperativeEvent } from '@/hooks'
-import { newGuid } from '@/utils/common'
+import { COLORS } from '@/constants'
+import { CircleButton } from '@/components/layout/CircleButton'
 import type React from 'react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 type Props = React.PropsWithChildren<{
-    isOpen: boolean,
-    from: [px: number, py: number]
+    isOpen: boolean
+    icon: React.ReactNode
+    label: string
+    tooltip?: string
     height: number
     width?: number
-    side?: 'left' | 'right'
-    bottom?: number
-    top?: number,
-    showImmediate?: boolean
-    onClose?: () => void
+    onOpen: () => void
+    onClose: () => void
 }>
+
+const BUTTON_SIZE = 32
+const HEADER_HEIGHT = 32
+const OPEN_INSET_X = 8
+const OPEN_INSET_Y = 2
 
 export const SidebarPanel = ({ children, ...props }: Props) => {
     const {
         isOpen,
-        from,
-        side = 'left',
-        showImmediate = false
+        icon,
+        label,
+        tooltip = label,
+        width = 272,
+        height,
+        onOpen,
+        onClose
     } = props
 
-    const [totalHeight, setTotalHeight] = useState(1080)
-
-    const [shouldTransition, setShouldTransition] = useState(!showImmediate)
-
-    useLayoutEffect(() => {
-        // Enable transitions after mount even if showImmediate is true
-        if (isOpen && showImmediate) {
-            setTimeout(() => {
-                setShouldTransition(true)
-            }, 500)
+    const handleClickIcon = () => {
+        if (isOpen) {
+            onClose()
+        } else {
+            onOpen()
         }
+    }
 
-        // Disable transitions before close
-        if (!isOpen && showImmediate) {
-            setShouldTransition(false)
-        }
-    }, [isOpen, showImmediate])
-
-    useLayoutEffect(() => {
-        setTotalHeight(document.documentElement.clientHeight)
-    }, [])
-
-    const [px, py] = from ?? []
-
-    const width = isOpen ? (props.width ?? 272) : 0
-    const height = isOpen ? props.height : 0
-
-    const marginX = 36
-
-    const left = side === 'left' ? isOpen ? marginX : px : undefined
-    const right = side === 'right' ? isOpen ? marginX : marginX : undefined
-
-    const top = isOpen ? props.top : props.top ? py : undefined
-    const bottom = isOpen ? props.bottom : props.bottom ? totalHeight - py : undefined
-
-    return <div className={`${isOpen ? 'np-shadow-main' : ''} ${shouldTransition ? 'np-transition-[width,height,left,top,bottom] np-duration-300 np-ease-out' : ''} np-absolute np-bg-light np-rounded-md np-overflow-hidden np-pointer-events-auto`} style={{ width: `${width}px`, height: `${height}px`, left: left && `${left}px`, right: right && `${right}px`, top: top ? `${top}px` : undefined, bottom: bottom ? `${bottom}px` : undefined }}>
-        <div className='np-w-full np-h-full np-p-0.5'>
-            <div className='np-rounded-sm np-overflow-hidden' style={{ width: `${width - 4}px`, height: `${props.height - 4}px` }}>
-                {children}
+    return (
+        <div
+            className={`${isOpen ? 'np-rounded-md' : 'np-rounded-[16px]'} np-relative np-shrink-0 np-mb-2 np-bg-light np-shadow-main np-overflow-hidden np-pointer-events-auto np-transition-[width,height,border-radius,margin] np-duration-300 np-ease-out`}
+            style={{
+                width: `${isOpen ? width : BUTTON_SIZE}px`,
+                height: `${isOpen ? height : BUTTON_SIZE}px`,
+                marginLeft: `${isOpen ? -OPEN_INSET_X : 0}px`,
+                marginTop: `${isOpen ? -OPEN_INSET_Y : 0}px`
+            }}
+        >
+            <div
+                className='np-absolute np-left-0 np-flex np-flex-col np-transition-[top] np-duration-300 np-ease-out'
+                style={{ width: `${width}px`, height: `${height}px`, top: `${isOpen ? 0 : -OPEN_INSET_Y}px`, paddingTop: `${OPEN_INSET_Y}px` }}
+            >
+                <div
+                    className='np-w-full np-shrink-0 np-flex np-items-center np-justify-start np-transition-[padding] np-duration-300 np-ease-out'
+                    style={{ height: `${HEADER_HEIGHT}px`, paddingLeft: `${isOpen ? OPEN_INSET_X : 0}px` }}
+                >
+                    <CircleButton size='sm' tooltip={isOpen ? '' : tooltip} tooltipDirection='right' tooltipAnchor='left' tooltipGap={9} onClick={handleClickIcon}>
+                        {icon}
+                    </CircleButton>
+                    <div aria-hidden={!isOpen} className='np-grow np-flex np-items-center'>
+                        <p className='np-ml-2 np-flex-grow np-text-[13px] np-text-dark np-font-panel np-font-[800] np-leading-tight np-translate-y-px np-select-none'>
+                            {label}
+                        </p>
+                        <div className='np-w-6 np-h-6 np-mr-2 np-flex np-justify-center np-items-center np-rounded-full hover:np-bg-grey hover:np-cursor-pointer' onClick={onClose}>
+                            <svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2} stroke={COLORS.DARK} className='np-size-4'>
+                                <path strokeLinecap='round' strokeLinejoin='round' d='M6 18 18 6M6 6l12 12' vectorEffect='non-scaling-stroke' />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div aria-hidden={!isOpen} className='np-w-full np-min-h-0 np-grow np-p-0.5 np-pt-0'>
+                    <div className='np-w-full np-h-full np-rounded-sm np-overflow-hidden'>
+                        {children}
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    )
 }

@@ -49,6 +49,7 @@ const GenericNodePort = ({ nodeInstanceId, portInstanceId, template, nodeType }:
                         y: y + 8,
                     },
                     isSticky: false,
+                    anchor: 'center'
                 },
                 context: {
                     type: 'port',

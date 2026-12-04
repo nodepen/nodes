@@ -12,6 +12,7 @@ import HelpButton from './HelpButton'
 import { COLORS } from '@/constants'
 import { CircleButton } from '../layout/CircleButton'
 import { expireSolution } from '@/store/utils'
+import { ExpandablePanel } from './common/ExpandablePanel'
 import { SidebarPanel } from './common/SidebarPanel'
 import { TemplateLibrary } from './template-library/TemplateLibrary'
 import { ParameterLibrary } from './template-library/ParameterLibrary'
@@ -23,6 +24,8 @@ import { useIsEditable } from '@/hooks/useIsEditable'
 import { useFlag } from '@/hooks/useFlag'
 import { useFeatureFlag } from '@/hooks/useFeatureFlag'
 import { AgentPanel } from './panels/AgentPanel'
+import { TestsIcon, TestsPanel } from './panels/TestsPanel'
+import { DocumentInfoIcon, DocumentInfoPanel } from './panels/DocumentInfoPanel'
 
 const ControlsContainer = (): React.ReactElement | null => {
     const { apply } = useDispatch()
@@ -39,6 +42,7 @@ const ControlsContainer = (): React.ReactElement | null => {
     const enableProfileButton = useFeatureFlag('enableProfileButton')
     const enableSignUpButton = useFeatureFlag('enableSignUpButton')
     const enableAgentButton = useFeatureFlag('enableAgentButton')
+    const enableUnitTests = useFeatureFlag('enableUnitTests')
 
     const isEditable = useIsEditable()
 
@@ -99,23 +103,16 @@ const ControlsContainer = (): React.ReactElement | null => {
     }, [])
 
     const showDocumentControlsPanel = useStore((state) => state.ui.sidebar.isDocumentControlsOpen)
-    const [documentControlsPosition, setDocumentControlsPosition] = useState<[number, number]>([0, 0])
-    const handleClickDocumentControls = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-        const { pageX, pageY } = e
-        setDocumentControlsPosition([pageX, pageY])
+    const handleOpenDocumentControls = useCallback(() => {
         apply((state) => {
             state.ui.sidebar.isDocumentControlsOpen = true
         })
-    }, [])
-    const documentControlsButtonRef = useRef<HTMLSpanElement>(null)
-    useLayoutEffect(() => {
-        const el = documentControlsButtonRef.current
-        if (!el) {
-            return
-        }
-        const { left, width, top, height } = el.getBoundingClientRect()
-        setDocumentControlsPosition([left + width / 2, top + height / 2])
-    }, [])
+    }, [apply])
+    const handleCloseDocumentControls = useCallback(() => {
+        apply((state) => {
+            state.ui.sidebar.isDocumentControlsOpen = false
+        })
+    }, [apply])
     useLayoutEffect(() => {
         if (defaultOpenControls) {
             apply((state) => {
@@ -136,6 +133,47 @@ const ControlsContainer = (): React.ReactElement | null => {
 
         return 4 + 32 + 8 + rowsHeight + 8 + ((hasControls && !hideControlsRunButton) ? 32 : 0)
     })
+
+    const showDocumentInfoPanel = useStore((state) => state.ui.sidebar.isDocumentInfoOpen)
+    const handleOpenDocumentInfo = useCallback(() => {
+        apply((state) => {
+            state.ui.sidebar.isDocumentInfoOpen = true
+        })
+    }, [apply])
+    const handleCloseDocumentInfo = useCallback(() => {
+        apply((state) => {
+            state.ui.sidebar.isDocumentInfoOpen = false
+        })
+    }, [apply])
+    const documentInfoPanelHeight = 240
+
+    const showTestsPanel = useStore((state) => state.ui.sidebar.isTestsOpen)
+    const handleOpenTests = useCallback(() => {
+        apply((state) => {
+            state.ui.sidebar.isTestsOpen = true
+        })
+    }, [apply])
+    const handleCloseTests = useCallback(() => {
+        apply((state) => {
+            state.ui.sidebar.isTestsOpen = false
+        })
+    }, [apply])
+    const testsPanelHeight = 300
+
+    // Where the left column of sidebar panels starts
+    const layerRef = useRef<HTMLDivElement>(null)
+    const sidebarColumnRef = useRef<HTMLDivElement>(null)
+    const [sidebarColumnOrigin, setSidebarColumnOrigin] = useState<[number, number]>([44, 100])
+    useLayoutEffect(() => {
+        const layerEl = layerRef.current
+        const columnEl = sidebarColumnRef.current
+        if (!layerEl || !columnEl) {
+            return
+        }
+        const layerRect = layerEl.getBoundingClientRect()
+        const columnRect = columnEl.getBoundingClientRect()
+        setSidebarColumnOrigin([columnRect.left - layerRect.left, columnRect.top - layerRect.top])
+    }, [hideInterface])
 
     const showAgentPanel = useStore((state) => state.ui.sidebar.isAgentOpen)
     const [agentPanelPosition, setAgentPanelPosition] = useState<[number, number]>([0, 0])
@@ -165,7 +203,23 @@ const ControlsContainer = (): React.ReactElement | null => {
     }
 
     const isSelectionMenuOpen = useStore((state) => state.registry.selection.groups.length === 1)
-    const selectionMenuTop = 96 + (showDocumentControlsPanel ? documentControlsHeight : 32) + 16
+    // The left column stacks Document Info, Script Controls, then Unit Tests, each opening in place and pushing
+    // what follows down. The selection menu floats under wherever that column ends up.
+    const showDocumentControlsButton = enableDocumentControls || !hideControls
+    const sidebarColumnItems: [visible: boolean, open: boolean, height: number][] = [
+        [true, showDocumentInfoPanel, documentInfoPanelHeight],
+        [showDocumentControlsButton, showDocumentControlsPanel, documentControlsHeight],
+        [enableUnitTests, showTestsPanel, testsPanelHeight]
+    ]
+    const sidebarColumnHeight = sidebarColumnItems.reduce((total, [visible, open, height]) => {
+        if (!visible) {
+            return total
+        }
+        // Open panels reach 2px above the button; every panel carries an 8px bottom margin.
+        return total + (open ? height - 2 : 32) + 8
+    }, 0)
+    const [sidebarColumnLeft, sidebarColumnTop] = sidebarColumnOrigin
+    const selectionMenuTop = sidebarColumnTop + sidebarColumnHeight + 8
 
     if (hideInterface) {
         return null
@@ -173,24 +227,21 @@ const ControlsContainer = (): React.ReactElement | null => {
 
     return (
         <Layer id="np-controls-layer" z={90}>
-            <div className="np-w-full np-h-full np-relative">
+            <div ref={layerRef} className="np-w-full np-h-full np-relative">
                 <div className='np-w-full np-h-full np-absolute np-z-50 np-top-0 np-left-0'>
                     <div className='np-invisible md:np-visible np-w-full np-h-full np-relative'>
-                        <SidebarPanel isOpen={showComponentLibraryPanel} from={componentLibraryPosition} height={220} bottom={38}>
+                        <ExpandablePanel isOpen={showComponentLibraryPanel} from={componentLibraryPosition} height={220} bottom={38}>
                             <TemplateLibrary />
-                        </SidebarPanel>
-                        <SidebarPanel isOpen={showParameterLibraryPanel} from={parameterLibraryPosition} height={260} bottom={38}>
+                        </ExpandablePanel>
+                        <ExpandablePanel isOpen={showParameterLibraryPanel} from={parameterLibraryPosition} height={260} bottom={38}>
                             <ParameterLibrary />
-                        </SidebarPanel>
-                        <SidebarPanel isOpen={showDocumentControlsPanel} from={documentControlsPosition} height={documentControlsHeight} top={96}>
-                            <DocumentControls />
-                        </SidebarPanel>
-                        <SidebarPanel showImmediate isOpen={isSelectionMenuOpen} from={documentControlsPosition} height={196} top={selectionMenuTop}>
+                        </ExpandablePanel>
+                        <ExpandablePanel showImmediate isOpen={isSelectionMenuOpen} from={[sidebarColumnLeft + 16, sidebarColumnTop + 16]} height={196} top={selectionMenuTop}>
                             <DocumentSelection />
-                        </SidebarPanel>
-                        <SidebarPanel isOpen={showAgentPanel} from={agentPanelPosition} height={400} width={300} bottom={38} side='right'>
+                        </ExpandablePanel>
+                        <ExpandablePanel isOpen={showAgentPanel} from={agentPanelPosition} height={400} width={300} bottom={38} side='right'>
                             <AgentPanel />
-                        </SidebarPanel>
+                        </ExpandablePanel>
                     </div>
                 </div>
                 <div className='np-w-full np-h-full np-overflow-hidden np-absolute np-flex np-flex-col np-justify-start np-items-center np-pointer-events-none np-z-40'>
@@ -255,14 +306,46 @@ const ControlsContainer = (): React.ReactElement | null => {
                         </div>
                     </div>
                     <div className='np-w-full np-flex-grow np-flex np-flex-col np-justify-end md:np-justify-start'>
-                        <div className='np-w-full np-pl-11 np-pt-4 np-hidden md:np-flex np-justify-start'>
-                            {enableDocumentControls || !hideControls ? (<CircleButton size="sm" shadow tooltip='Show Controls' tooltipDirection='right' onClick={handleClickDocumentControls}>
-                                <span ref={documentControlsButtonRef}>
-                                    <svg aria-hidden="true" fill="none" strokeWidth={2} stroke={COLORS.DARK} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className='np-size-4'>
-                                        <path d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-                                    </svg>
-                                </span>
-                            </CircleButton>) : null}
+                        <div ref={sidebarColumnRef} className='np-w-full np-pl-11 np-pt-4 np-hidden md:np-flex np-flex-col np-items-start'>
+                            {/* <SidebarPanel
+                                isOpen={showDocumentInfoPanel}
+                                icon={<DocumentInfoIcon />}
+                                label='Info'
+                                height={documentInfoPanelHeight}
+                                onOpen={handleOpenDocumentInfo}
+                                onClose={handleCloseDocumentInfo}
+                            >
+                                <DocumentInfoPanel />
+                            </SidebarPanel> */}
+                            {showDocumentControlsButton ? (
+                                <SidebarPanel
+                                    isOpen={showDocumentControlsPanel}
+                                    icon={(
+                                        <svg aria-hidden="true" fill="none" strokeWidth={2} stroke={COLORS.DARK} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" className='np-size-4'>
+                                            <path d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                                        </svg>
+                                    )}
+                                    label='Script Controls'
+                                    tooltip='Controls'
+                                    height={documentControlsHeight}
+                                    onOpen={handleOpenDocumentControls}
+                                    onClose={handleCloseDocumentControls}
+                                >
+                                    <DocumentControls hideHeader />
+                                </SidebarPanel>
+                            ) : null}
+                            {enableUnitTests ? (
+                                <SidebarPanel
+                                    isOpen={showTestsPanel}
+                                    icon={<TestsIcon />}
+                                    label='Unit Tests'
+                                    height={testsPanelHeight}
+                                    onOpen={handleOpenTests}
+                                    onClose={handleCloseTests}
+                                >
+                                    <TestsPanel />
+                                </SidebarPanel>
+                            ) : null}
                         </div>
                         {/* <div className='np-w-full np-p-3 np-pb-4 np-inline md:np-hidden'>
                             <div className='np-w-full np-h-32 np-rounded-md np-bg-light np-shadow-main'>

@@ -42,6 +42,7 @@ export const AddNodeButton = ({ template, isSelected, action }: AddNodeButtonPro
             y: py,
           },
           isSticky: true,
+          anchor: 'center'
         },
         context: {
           type: 'node-template-summary',

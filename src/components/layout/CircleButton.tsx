@@ -8,6 +8,8 @@ type Props = React.PropsWithChildren<{
     size?: 'sm' | 'lg'
     tooltip?: string
     tooltipDirection?: 'top' | 'right'
+    tooltipAnchor?: 'center' | 'left'
+    tooltipGap?: number
     tooltipHotkeys?: string[]
     shadow?: boolean
     onClick?: (e: React.MouseEvent<HTMLDivElement>) => void
@@ -19,6 +21,8 @@ export const CircleButton = ({ children, ...props }: Props) => {
         shadow = false,
         tooltip = '',
         tooltipDirection = 'top',
+        tooltipAnchor = 'center',
+        tooltipGap = 9,
         tooltipHotkeys,
         onClick
     } = props
@@ -47,7 +51,11 @@ export const CircleButton = ({ children, ...props }: Props) => {
         const cx = left + (width / 2)
         const cy = top + (height / 2)
 
-        const x = tooltipDirection === 'top' ? cx : cx + 72
+        const anchor = tooltipDirection === 'right' ? tooltipAnchor : 'center'
+
+        const x = tooltipDirection === 'top'
+            ? cx
+            : anchor === 'left' ? left + width + tooltipGap : cx + 72
         const y = tooltipDirection === 'top' ? cy + ((height / -2) - 20) : cy
 
         apply((state) => {
@@ -57,7 +65,8 @@ export const CircleButton = ({ children, ...props }: Props) => {
                         x,
                         y
                     },
-                    isSticky: true
+                    isSticky: true,
+                    anchor
                 },
                 context: {
                     type: 'generic-text',
@@ -66,7 +75,7 @@ export const CircleButton = ({ children, ...props }: Props) => {
                 }
             }
         })
-    }, [tooltip, tooltipHotkeys])
+    }, [tooltip, tooltipHotkeys, tooltipDirection, tooltipAnchor, tooltipGap])
 
     useEffect(() => {
         if (tooltipIsVisible.current) {

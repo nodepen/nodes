@@ -40,6 +40,7 @@ export const GenericNodeLabel = ({ node, template }: GenericNodeLabelProps) => {
                             y: y + 8,
                         },
                         isSticky: false,
+                        anchor: 'center'
                     },
                     context: {
                         type: 'node-template-summary',

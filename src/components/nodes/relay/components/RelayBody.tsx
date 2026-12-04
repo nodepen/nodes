@@ -74,7 +74,8 @@ export const RelayBody = ({ node, template }: RelayBodyProps) => {
                         x: x + 8,
                         y: y + 8,
                     },
-                    isSticky: false
+                    isSticky: false,
+                    anchor: 'center'
                 },
                 context: {
                     type: 'port',
