@@ -4,7 +4,7 @@ import { useStore } from '$'
 import { COLORS, DIMENSIONS } from '@/constants'
 import { useNodeInternalState } from '../../context/node-state'
 import { getClusterByNodeInstanceId } from '@/utils/clusters/getClusterForNode'
-import { AnnotationsUnderlayPortal } from '@/components/annotations'
+import { AnnotationsUnderlayPortal, NodeLabelsUnderlayPortal } from '@/components/annotations'
 
 const { NODE_VALUE_FONT_SIZE } = DIMENSIONS
 
@@ -55,6 +55,8 @@ export const ClusterLabel = ({ node }: ClusterLabelProps) => {
                     fill={COLORS.PALE}
                     stroke="none"
                 />
+            </AnnotationsUnderlayPortal>
+            <NodeLabelsUnderlayPortal>
                 <text
                     className="np-font-sans np-select-none np-pointer-events-none"
                     x={position.x + CLUSTER_LABEL_PADDING_X}
@@ -79,7 +81,7 @@ export const ClusterLabel = ({ node }: ClusterLabelProps) => {
                         {versionLabel}
                     </text>
                 ) : null}
-            </AnnotationsUnderlayPortal>
+            </NodeLabelsUnderlayPortal>
         </>
     )
 }
