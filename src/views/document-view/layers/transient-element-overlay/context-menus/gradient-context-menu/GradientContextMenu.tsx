@@ -45,7 +45,7 @@ const GradientContextMenu = ({ position, context }: GradientContextMenuProps) =>
             ) : null}
             {showEditor ? (
                 <Dialog onClose={handleCloseEditor}>
-                    <GradientEditor config={config} onClose={handleCloseEditor} />
+                    <GradientEditor nodeInstanceId={nodeInstanceId} config={config} onClose={handleCloseEditor} />
                 </Dialog>
             ) : null}
         </>
