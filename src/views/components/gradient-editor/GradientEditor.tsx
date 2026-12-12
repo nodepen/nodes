@@ -1,9 +1,11 @@
-import React, { useState, type CSSProperties } from 'react'
+import React, { useCallback, useState } from 'react'
 import type * as NodePen from '@/types'
-import { COLORS, DIMENSIONS } from '@/constants'
+import { COLORS } from '@/constants'
 import { GradientPreview } from '@/components/nodes/gradient/components/GradientPreview'
-
-const { NODE_PORT_RADIUS } = DIMENSIONS
+import { getGradientGripStyle } from '@/components/nodes/gradient/utils/getGradientGripStyle'
+import { useDispatch } from '@/store'
+import { expireSolution } from '@/store/utils'
+import { GRADIENT_EDITOR_GRIP_RADIUS, GradientEditorGrip } from './GradientEditorGrip'
 
 type GradientEditorProps = {
     nodeInstanceId: string
@@ -12,40 +14,41 @@ type GradientEditorProps = {
 }
 
 export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEditorProps) => {
+    const { apply } = useDispatch()
 
     const [internalGrips, setInternalGrips] = useState(config.grips)
 
-    const positions = internalGrips.map((grip) => grip.position)
+    const handleCommit = () => {
+        apply((state) => {
+            const node = state.document.nodes[nodeInstanceId]
 
-    const s = NODE_PORT_RADIUS * 1.25
+            if (!node) {
+                return
+            }
 
-    const getGripStyle = (t: number, r: number): CSSProperties => ({
-        width: `${r * 2}px`,
-        height: `${r * 2}px`,
-        top: '0',
-        left: `${100 * t}%`,
-        transform: `translateX(-${r - 1}px)`
-    })
+            const currentConfig = node.nodeConfiguration as NodePen.GradientConfig
+            currentConfig.grips = [...internalGrips].sort((a, b) => a.position - b.position)
 
-    const addStops = [0, ...positions, 1]
+            expireSolution(state)
+        })
 
-    const addPositions = addStops.map((n, i) => {
-        const prev = addStops[i - 1]
+        onClose()
+    }
 
-        if (prev === null) {
-            return null
-        }
+    const handleMoveGrip = useCallback((gripIndex: number, nextPosition: number): void => {
+        setInternalGrips((grips) => {
+            const nextGrips = structuredClone(grips)
 
-        const next = n
+            nextGrips[gripIndex] = {
+                ...nextGrips[gripIndex],
+                position: nextPosition
+            }
 
-        const delta = n - prev
+            return nextGrips
+        })
+    }, [])
 
-        if (delta < 0.1) {
-            return null
-        }
-
-        return prev + ((next - prev) / 2)
-    }).filter((n): n is number => !!n)
+    const s = GRADIENT_EDITOR_GRIP_RADIUS
 
     return (
         <div className="np-w-[450px] np-p-0.5">
@@ -54,10 +57,11 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
                     <div className='np-w-full np-h-full np-absolute np-left-0 np-top-0 np-z-50'>
                         <div className='np-w-full np-h-full np-px-px np-flex np-items-center np-justify-center np-flex-col'>
                             <div className='np-w-full np-relative' style={{ height: `${s * 2}px` }}>
-                                {positions.map((n, i) => <div
+                                {internalGrips.map((grip, i) => <GradientEditorGrip
                                     key={`${i}-grip`}
-                                    className='np-absolute np-rounded-full np-border-2 np-border-dark np-bg-light hover:np-cursor-pointer'
-                                    style={getGripStyle(n, s)}
+                                    grip={grip}
+                                    gripIndex={i}
+                                    onMove={handleMoveGrip}
                                 />)}
                             </div>
                         </div>
@@ -72,7 +76,7 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
                             <svg width={422} height={104}>
                                 <GradientPreview
                                     nodeInstanceId={nodeInstanceId}
-                                    grips={config.grips}
+                                    grips={internalGrips}
                                     width={422}
                                     height={104}
                                 />
@@ -80,12 +84,12 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
                         </div>
                     </div>
                     <div className='np-w-full np-h-full np-absolute np-left-0 np-top-0 np-z-20 np-overflow-hidden'>
-                        <div className='np-w-full np-h-full np-flex np-items-center np-justify-center np-flex-col'>
+                        <div className='np-w-full np-h-full np-px-px np-flex np-items-center np-justify-center np-flex-col'>
                             <div className='np-w-full np-relative' style={{ height: `${(s + 2) * 2}px` }}>
-                                {positions.map((n, i) => <div
+                                {internalGrips.map((grip, i) => <div
                                     key={`${i}-grip-knockout`}
                                     className='np-absolute np-rounded-full np-bg-light'
-                                    style={getGripStyle(n, s + 2)}
+                                    style={getGradientGripStyle(grip.position, s + 2)}
                                 />)}
                             </div>
                         </div>
@@ -100,19 +104,17 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
                     </div>
                 </div>
             </div>
-            <div className='np-w-full np-h-4 -np-mt-1 np-px-2'>
-                <div className='np-w-full np-h-full np-px-px'>
-                    <div className='np-w-full np-h-full np-relative'>
-                        {internalGrips.map((grip, i) => <div key={`grip-${i}`} className='np-w-4 np-h-4 np-absolute np-rounded-full np-border-dark np-border-2' style={{ left: `${grip.position * 100}%`, top: 0, transform: `translateX(-${8}px)` }} />)}
-                    </div>
-                </div>
-            </div>
-            <div className="np-w-full np-p-2 np-flex np-items-center np-justify-end">
-                <div className="np-w-6 np-h-6 np-flex np-items-center np-justify-center np-rounded-full np-border-2 np-border-dark hover:np-bg-grey hover:np-cursor-pointer" onClick={onClose}>
+            <div className="np-w-full np-p-2 np-pt-0 np-flex np-items-center np-justify-end">
+                <div className="np-w-6 np-h-6 np-mr-2 np-flex np-items-center np-justify-center np-rounded-full np-border-2 np-border-dark hover:np-bg-grey hover:np-cursor-pointer" onClick={onClose}>
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke={COLORS.DARK} className="np-size-4">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" vectorEffect="non-scaling-stroke" />
                     </svg>
                 </div>
+                <button type="button" className="np-w-6 np-h-6 np-flex np-items-center np-justify-center np-rounded-full np-border-2 np-border-dark hover:np-bg-grey hover:np-cursor-pointer" onClick={handleCommit}>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke={COLORS.DARK} className="np-size-4">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" vectorEffect="non-scaling-stroke" />
+                    </svg>
+                </button>
             </div>
         </div >
     )

@@ -599,8 +599,8 @@ export const createInstance = (
 
             node.nodeConfiguration = {
                 grips: [
-                    { position: 0, colorLeft: { r: 255, g: 255, b: 255 }, colorRight: { r: 255, g: 255, b: 255 } },
-                    { position: 1, colorLeft: { r: 0, g: 0, b: 0 }, colorRight: { r: 0, g: 0, b: 0 } },
+                    { position: 0.1, colorLeft: { r: 255, g: 255, b: 255 }, colorRight: { r: 255, g: 255, b: 255 } },
+                    { position: 0.9, colorLeft: { r: 0, g: 0, b: 0 }, colorRight: { r: 0, g: 0, b: 0 } },
                 ],
                 linear: false,
                 locked: false,

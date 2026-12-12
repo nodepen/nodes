@@ -94,7 +94,7 @@ const Gradient = ({ id, template }: GradientProps) => {
             </g>
             {showEditor && config ? (
                 <Dialog onClose={handleCloseEditor}>
-                    <GradientEditor config={config} onClose={handleCloseEditor} />
+                    <GradientEditor nodeInstanceId={id} config={config} onClose={handleCloseEditor} />
                 </Dialog>
             ) : null}
         </NodeInternalStateProvider>
