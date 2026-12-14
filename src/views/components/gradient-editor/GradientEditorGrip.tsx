@@ -13,9 +13,10 @@ type GradientEditorGripProps = {
     gripIndex: number
     /** 0-1 position */
     onMove: (gripIndex: number, nextPosition: number) => void
+    onSelect: (gripIndex: number) => void
 }
 
-export const GradientEditorGrip = ({ grip, gripIndex, onMove }: GradientEditorGripProps) => {
+export const GradientEditorGrip = ({ grip, gripIndex, onMove, onSelect }: GradientEditorGripProps) => {
     const gripRef = useRef<HTMLDivElement>(null)
 
     const trackWidth = useRef(0)
@@ -38,7 +39,9 @@ export const GradientEditorGrip = ({ grip, gripIndex, onMove }: GradientEditorGr
         pointerId.current = e.pointerId
         startClientX.current = e.clientX
         startGripPosition.current = grip.position
-    }, [grip.position])
+
+        onSelect(gripIndex)
+    }, [grip.position, gripIndex, onSelect])
 
     const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
         if (pointerId.current !== e.pointerId) {

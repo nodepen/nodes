@@ -26,6 +26,7 @@ export const COLORS = {
     GREEN: '#98E2C6',
     SWAMPGREEN: '#7BBFA5',
     DARKGREEN: '#093824',
+    BLUE: '#3FCCDD',
     /* Special */
     ERROR: '#FF7171',
     ERRORDARK: '#DD6363',

@@ -14,7 +14,6 @@ export type GradientGrip = {
 
 export type GradientConfig = {
     grips: GradientGrip[]
-    /** true for hard stops, false for smooth transitions */
     linear: boolean
     locked: boolean
 }

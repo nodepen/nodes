@@ -1,10 +1,12 @@
 import React, { useCallback, useState } from 'react'
 import type * as NodePen from '@/types'
 import { COLORS } from '@/constants'
+import { TrashIcon } from '@/components/icons/TrashIcon'
 import { GradientPreview } from '@/components/nodes/gradient/components/GradientPreview'
 import { getGradientGripStyle } from '@/components/nodes/gradient/utils/getGradientGripStyle'
 import { useDispatch } from '@/store'
 import { expireSolution } from '@/store/utils'
+import { GradientEditorColorInput } from './GradientEditorColorInput'
 import { GRADIENT_EDITOR_GRIP_RADIUS, GradientEditorGrip } from './GradientEditorGrip'
 
 type GradientEditorProps = {
@@ -17,6 +19,9 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
     const { apply } = useDispatch()
 
     const [internalGrips, setInternalGrips] = useState(config.grips)
+    const [selectedGripIndex, setSelectedGripIndex] = useState<number | null>(null)
+
+    const selectedGrip = selectedGripIndex === null ? null : internalGrips[selectedGripIndex] ?? null
 
     const handleCommit = () => {
         apply((state) => {
@@ -48,6 +53,31 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
         })
     }, [])
 
+    const handleChangeGripColor = useCallback((side: 'colorLeft' | 'colorRight', nextColor: NodePen.GradientGripColor): void => {
+        setInternalGrips((grips) => {
+            return grips.map((grip, i) => {
+                return i === selectedGripIndex ? { ...grip, [side]: nextColor } : grip
+            })
+        })
+    }, [selectedGripIndex])
+
+    const handleChangeColorLeft = useCallback((nextColor: NodePen.GradientGripColor): void => {
+        handleChangeGripColor('colorLeft', nextColor)
+    }, [handleChangeGripColor])
+
+    const handleChangeColorRight = useCallback((nextColor: NodePen.GradientGripColor): void => {
+        handleChangeGripColor('colorRight', nextColor)
+    }, [handleChangeGripColor])
+
+    const handleDeleteGrip = useCallback((): void => {
+        setInternalGrips((grips) => {
+            return grips.filter((_, i) => {
+                return i !== selectedGripIndex
+            })
+        })
+        setSelectedGripIndex(null)
+    }, [selectedGripIndex])
+
     const s = GRADIENT_EDITOR_GRIP_RADIUS
 
     return (
@@ -57,12 +87,17 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
                     <div className='np-w-full np-h-full np-absolute np-left-0 np-top-0 np-z-50'>
                         <div className='np-w-full np-h-full np-px-px np-flex np-items-center np-justify-center np-flex-col'>
                             <div className='np-w-full np-relative' style={{ height: `${s * 2}px` }}>
-                                {internalGrips.map((grip, i) => <GradientEditorGrip
-                                    key={`${i}-grip`}
-                                    grip={grip}
-                                    gripIndex={i}
-                                    onMove={handleMoveGrip}
-                                />)}
+                                {internalGrips.map((grip, i) => {
+                                    return (
+                                        <GradientEditorGrip
+                                            key={`${i}-grip`}
+                                            grip={grip}
+                                            gripIndex={i}
+                                            onMove={handleMoveGrip}
+                                            onSelect={setSelectedGripIndex}
+                                        />
+                                    )
+                                })}
                             </div>
                         </div>
                     </div>
@@ -105,6 +140,16 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
                 </div>
             </div>
             <div className="np-w-full np-p-2 np-pt-0 np-flex np-items-center np-justify-end">
+                <GradientEditorColorInput color={selectedGrip?.colorLeft ?? null} onChange={handleChangeColorLeft} />
+                <GradientEditorColorInput color={selectedGrip?.colorRight ?? null} onChange={handleChangeColorRight} />
+                <button
+                    type="button"
+                    disabled={!selectedGrip}
+                    className={`np-w-6 np-h-6 np-mr-2 np-shrink-0 np-flex np-items-center np-justify-center np-rounded-full np-border-2 np-border-dark ${selectedGrip ? 'hover:np-bg-grey hover:np-cursor-pointer' : 'np-opacity-30 np-cursor-not-allowed'}`}
+                    onClick={handleDeleteGrip}
+                >
+                    <TrashIcon />
+                </button>
                 <div className="np-w-6 np-h-6 np-mr-2 np-flex np-items-center np-justify-center np-rounded-full np-border-2 np-border-dark hover:np-bg-grey hover:np-cursor-pointer" onClick={onClose}>
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke={COLORS.DARK} className="np-size-4">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" vectorEffect="non-scaling-stroke" />
