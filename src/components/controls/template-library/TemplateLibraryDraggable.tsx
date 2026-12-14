@@ -86,6 +86,7 @@ const TemplateDraggable = ({ template, showTooltip }: TemplateDraggableProps) =>
                             y: y - 6,
                         },
                         isSticky: false,
+                        anchor: 'center'
                     },
                     context: {
                         type: 'node-template-summary',

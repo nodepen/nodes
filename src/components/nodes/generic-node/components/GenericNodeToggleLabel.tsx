@@ -2,7 +2,7 @@ import React from 'react'
 import type * as NodePen from '@/types'
 import { COLORS, DIMENSIONS } from '@/constants'
 import { useNodeInternalState } from '../../context/node-state'
-import { AnnotationsUnderlayPortal } from '@/components/annotations'
+import { AnnotationsUnderlayPortal, NodeLabelsUnderlayPortal } from '@/components/annotations'
 
 const { NODE_VALUE_FONT_SIZE } = DIMENSIONS
 
@@ -32,7 +32,7 @@ export const GenericNodeToggleLabel = ({ node, template }: GenericNodeToggleLabe
     const centerX = position.x + nodeWidth / 2
     const centerY = position.y + nodeHeight + TOGGLE_LABEL_EXTRA_HEIGHT / 2
 
-    return (
+    return (<>
         <AnnotationsUnderlayPortal>
             <rect
                 x={position.x}
@@ -44,6 +44,8 @@ export const GenericNodeToggleLabel = ({ node, template }: GenericNodeToggleLabe
                 fill={COLORS.PALE}
                 stroke="none"
             />
+        </AnnotationsUnderlayPortal>
+        <NodeLabelsUnderlayPortal>
             <text
                 className="np-font-sans np-select-none np-pointer-events-none"
                 x={centerX}
@@ -55,6 +57,7 @@ export const GenericNodeToggleLabel = ({ node, template }: GenericNodeToggleLabe
             >
                 {selectedLabel}
             </text>
-        </AnnotationsUnderlayPortal>
+        </NodeLabelsUnderlayPortal>
+    </>
     )
 }

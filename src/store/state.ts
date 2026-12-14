@@ -72,7 +72,9 @@ export type NodesAppState = {
             isComponentLibraryOpen: boolean
             isParameterLibraryOpen: boolean
             isDocumentControlsOpen: boolean
+            isDocumentInfoOpen: boolean
             isAgentOpen: boolean
+            isTestsOpen: boolean
         }
         model: {
             selection: {
@@ -221,6 +223,8 @@ export type NodesAppState = {
             overlayContainerReady: boolean
             underlayContainerRef: React.RefObject<SVGGElement | null>
             underlayContainerReady: boolean
+            nodeLabelsContainerRef: React.RefObject<SVGGElement | null>
+            nodeLabelsContainerReady: boolean
         }
         agent: {
             bubbles: {
@@ -261,7 +265,6 @@ export type NodesAppCallbacks = {
     onClickExport?: (state: NodesAppState) => void
     onClickImport?: (state: NodesAppState) => void
     onClickViewVersions?: (state: NodesAppState) => void
-    onClickSaveVersion?: (state: NodesAppState) => void
     onClickRunDocument?: (state: NodesAppState) => void
     onSubmitSearch?: (state: NodesAppState) => void,
     // Presence
@@ -412,7 +415,8 @@ export const initialState: NodesAppState = {
             enableProfileButton: true,
             enableSignUpButton: false,
             enableAgentButton: false,
-            enableClusters: false
+            enableClusters: false,
+            enableUnitTests: false
         },
         flags: {
             isEditable: true,
@@ -441,7 +445,9 @@ export const initialState: NodesAppState = {
             isComponentLibraryOpen: false,
             isParameterLibraryOpen: false,
             isDocumentControlsOpen: false,
-            isAgentOpen: false
+            isDocumentInfoOpen: false,
+            isAgentOpen: false,
+            isTestsOpen: false
         },
         model: {
             mode: 'default',
@@ -526,6 +532,8 @@ export const initialState: NodesAppState = {
             overlayContainerReady: false,
             underlayContainerRef: React.createRef<SVGGElement>(),
             underlayContainerReady: false,
+            nodeLabelsContainerRef: React.createRef<SVGGElement>(),
+            nodeLabelsContainerReady: false,
         },
         agent: {
             bubbles: {}
@@ -533,7 +541,8 @@ export const initialState: NodesAppState = {
         interface: {
             agent: null,
             controls: React.createRef<HTMLDivElement>(),
-            versions: React.createRef<HTMLDivElement>()
+            versions: React.createRef<HTMLDivElement>(),
+            tests: null
         }
     },
     callbacks: {}

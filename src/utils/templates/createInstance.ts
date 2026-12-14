@@ -1,6 +1,7 @@
 import type * as NodePen from '@/types'
 import { newGuid } from '../common'
 import { getNodeDimensions } from '../node-dimensions'
+import { getGradientDimensions } from '../node-dimensions/getGradientDimensions'
 import { getNodeTypeForTemplate } from './getNodeTypeForTemplate'
 import { getToggleDefaults } from './getToggleDefaults'
 import { getScriptNodeLanguage } from './getScriptNodeLanguage'
@@ -591,25 +592,15 @@ export const createInstance = (
                 }
             }
 
-            const { dimensions, anchors } = getNodeDimensions(node, template)
+            const { dimensions, anchors } = getGradientDimensions(node, template)
 
-            node.dimensions = {
-                width: Math.max(dimensions.width, DIMENSIONS.GRADIENT_WIDTH),
-                height: dimensions.height,
-            }
+            node.dimensions = dimensions
             node.anchors = anchors
-
-            for (const outputInstanceId of Object.keys(node.outputs)) {
-                node.anchors[outputInstanceId] = {
-                    ...node.anchors[outputInstanceId],
-                    dx: node.dimensions.width,
-                }
-            }
 
             node.nodeConfiguration = {
                 grips: [
-                    { position: 0, colorLeft: { r: 255, g: 255, b: 255 }, colorRight: { r: 255, g: 255, b: 255 } },
-                    { position: 1, colorLeft: { r: 0, g: 0, b: 0 }, colorRight: { r: 0, g: 0, b: 0 } },
+                    { position: 0.1, colorLeft: { r: 152, g: 226, b: 198 }, colorRight: { r: 152, g: 226, b: 198 } },
+                    { position: 0.9, colorLeft: { r: 63, g: 204, b: 221 }, colorRight: { r: 63, g: 204, b: 221 } },
                 ],
                 linear: false,
                 locked: false,

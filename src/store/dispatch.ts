@@ -315,7 +315,7 @@ export const createDispatch = (set: BaseSetter, get: BaseGetter) => {
                                 state.document.nodes[inputPort.nodeInstanceId].sources[inputPort.portInstanceId] =
                                     currentSources.filter(
                                         (source) =>
-                                            source.nodeInstanceId !== outputPort.nodeInstanceId &&
+                                            source.nodeInstanceId !== outputPort.nodeInstanceId ||
                                             source.portInstanceId !== outputPort.portInstanceId
                                     )
                                 break

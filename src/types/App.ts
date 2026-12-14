@@ -36,4 +36,5 @@ export type AppFeatures = {
     enableSignUpButton: boolean
     enableAgentButton: boolean
     enableClusters: boolean
+    enableUnitTests?: boolean
 }

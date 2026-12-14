@@ -9,6 +9,7 @@ export type ContextMenuContext =
     | PortContextMenuContext
     | PortValueContextMenuContext
     | PortLabelContextMenuContext
+    | PortDisconnectContextMenuContext
     | NumberSliderValueContextMenuContext
     | ValueListContextMenuContext
     | ValueListOptionsContextMenuContext
@@ -63,6 +64,13 @@ export type PortValueContextMenuContext = {
 
 export type PortLabelContextMenuContext = {
     type: 'port-label',
+    nodeInstanceId: string
+    portInstanceId: string
+}
+
+export type PortDisconnectContextMenuContext = {
+    type: 'port-disconnect'
+    direction: 'input' | 'output'
     nodeInstanceId: string
     portInstanceId: string
 }

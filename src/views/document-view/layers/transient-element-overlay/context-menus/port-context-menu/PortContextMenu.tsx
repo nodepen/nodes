@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import type { ContextMenu, PortContextMenuContext } from '../../types'
 import { MenuBody, MenuDivider, MenuHeader } from '../../common'
 import { PortTypeIcon } from '@/components/icons'
-import { AccessButtons, FlattenButton, GraftButton, PinButton, ReparameterizeButton, SetLabelButton, SetValueButton, SimplifyButton } from './buttons'
+import { AccessButtons, DisconnectButton, FlattenButton, GraftButton, PinButton, ReparameterizeButton, SetLabelButton, SetValueButton, SimplifyButton } from './buttons'
 import { getPortContextMenuButtons } from './utils'
 import { useDispatch, useStore } from '$'
 import { getNodeTypeForTemplate } from '@/utils/templates/getNodeTypeForTemplate'
@@ -23,7 +23,7 @@ type PortContextMenuProps = {
 }
 
 const PortContextMenu = ({ position, context }: PortContextMenuProps) => {
-    const { nodeInstanceId, portInstanceId, portTemplate } = context
+    const { direction, nodeInstanceId, portInstanceId, portTemplate } = context
     const { name, nickName, typeName } = portTemplate
 
     const { apply, toggleFlag, clearInterface, startModelSelection } = useDispatch()
@@ -62,6 +62,24 @@ const PortContextMenu = ({ position, context }: PortContextMenuProps) => {
             }
         })
     }, [])
+
+    const handleDisconnectClick = useCallback((pageY: number) => {
+        apply((state) => {
+            clearMenus(state, [getPortContextMenuKey(nodeInstanceId, portInstanceId)])
+            state.registry.contextMenus[`${nodeInstanceId}-${portInstanceId}-port-disconnect`] = {
+                position: {
+                    x: position.x + DIMENSIONS.CONTEXT_MENU_WIDTH + DIMENSIONS.CONTEXT_MENU_MARGIN,
+                    y: pageY - 4
+                },
+                context: {
+                    type: 'port-disconnect',
+                    direction,
+                    nodeInstanceId,
+                    portInstanceId
+                }
+            }
+        })
+    }, [apply, position, direction, nodeInstanceId, portInstanceId])
 
     const handleToggleFlag = useCallback((flag: PortFlag) => {
         clearInterface()
@@ -105,6 +123,8 @@ const PortContextMenu = ({ position, context }: PortContextMenuProps) => {
 
     const enableSetAccess = nodeType === 'script' && portTemplate.__direction === 'input'
 
+    const enableDisconnect = nodeType === 'generic-node' || nodeType === 'expression' || nodeType === 'script'
+
     const { enableSetLabel, enablePinInput, enablePinOutput, enableSetValue, enablePickGeometry, enablePickFile, enableZoomToGeometry, enableReparameterize } = getPortContextMenuButtons(context)
 
     return (
@@ -140,6 +160,12 @@ const PortContextMenu = ({ position, context }: PortContextMenuProps) => {
                 <>
                     <MenuDivider />
                     <AccessButtons nodeInstanceId={nodeInstanceId} portInstanceId={portInstanceId} onClick={handleSetAccess} />
+                </>
+            ) : null}
+            {enableDisconnect ? (
+                <>
+                    <MenuDivider />
+                    <DisconnectButton onClick={handleDisconnectClick} />
                 </>
             ) : null}
         </MenuBody>

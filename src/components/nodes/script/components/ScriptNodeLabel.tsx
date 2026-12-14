@@ -41,6 +41,7 @@ export const ScriptNodeLabel = ({ node, template }: ScriptNodeLabelProps) => {
                             y: y + 8,
                         },
                         isSticky: false,
+                        anchor: 'center'
                     },
                     context: {
                         type: 'node-template-summary',

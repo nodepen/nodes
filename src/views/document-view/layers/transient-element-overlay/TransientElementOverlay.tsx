@@ -9,6 +9,7 @@ import { useCursorState } from './cursors/hooks'
 import { ProgressBarTooltip } from './tooltips/progress-bar-tooltip'
 import { PortValueContextMenu } from './context-menus/port-value-context-menu'
 import { PortLabelContextMenu } from './context-menus/port-label-context.menu/PortLabelContextMenu'
+import { PortDisconnectContextMenu } from './context-menus/port-disconnect-context-menu'
 import { NumberSliderContextMenu } from './context-menus/number-slider-context-menu'
 import { GenericTextTooltip } from './tooltips/generic-text/GenericTextTooltip'
 import { ValueListContextMenu } from './context-menus/value-list-context-menu'
@@ -109,6 +110,9 @@ const TransientElementOverlay = () => {
                     }
                     case 'port-label': {
                         return <PortLabelContextMenu key={`port-label-context-menu-${key}`} position={menu.position} context={menu.context} />
+                    }
+                    case 'port-disconnect': {
+                        return <PortDisconnectContextMenu key={`port-disconnect-context-menu-${key}`} position={menu.position} context={menu.context} />
                     }
                     case 'number-slider-value': {
                         return <NumberSliderContextMenu key={`number-slider-context-menu-${key}`} context={menu.context} />

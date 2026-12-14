@@ -1,4 +1,5 @@
 export { AccessButtons } from './AccessButtons'
+export { DisconnectButton } from './DisconnectButton'
 export { FlattenButton } from './FlattenButton'
 export { GraftButton } from './GraftButton'
 export { PinButton } from './PinButton'

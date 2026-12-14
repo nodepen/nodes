@@ -8,6 +8,7 @@ export type Document<DocumentMetadata = {}> = {
     id: string
     meta: {
         name: string
+        description?: string
     } & DocumentMetadata & Record<string, any>
     nodes: { [id: string]: DocumentNode }
     groups: { [id: string]: DocumentGroup }
