@@ -3,11 +3,13 @@ import type * as NodePen from '@/types'
 import { COLORS } from '@/constants'
 import { TrashIcon } from '@/components/icons/TrashIcon'
 import { GradientPreview } from '@/components/nodes/gradient/components/GradientPreview'
+import { getGradientColorAtPosition } from '@/components/nodes/gradient/utils/getGradientColorAtPosition'
 import { getGradientGripStyle } from '@/components/nodes/gradient/utils/getGradientGripStyle'
 import { useDispatch } from '@/store'
 import { expireSolution } from '@/store/utils'
 import { GradientEditorColorInput } from './GradientEditorColorInput'
 import { GRADIENT_EDITOR_GRIP_RADIUS, GradientEditorGrip } from './GradientEditorGrip'
+import { GradientEditorRail } from './GradientEditorRail'
 
 type GradientEditorProps = {
     nodeInstanceId: string
@@ -53,6 +55,14 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
         })
     }, [])
 
+    const handleAddGrip = useCallback((position: number): void => {
+        const color = getGradientColorAtPosition(internalGrips, position)
+
+        // Grips are sorted on commit. Until then, append so that existing indices don't change.
+        setInternalGrips([...internalGrips, { position, colorLeft: color, colorRight: { ...color } }])
+        setSelectedGripIndex(internalGrips.length)
+    }, [internalGrips])
+
     const handleChangeGripColor = useCallback((side: 'colorLeft' | 'colorRight', nextColor: NodePen.GradientGripColor): void => {
         setInternalGrips((grips) => {
             return grips.map((grip, i) => {
@@ -87,6 +97,7 @@ export const GradientEditor = ({ nodeInstanceId, config, onClose }: GradientEdit
                     <div className='np-w-full np-h-full np-absolute np-left-0 np-top-0 np-z-50'>
                         <div className='np-w-full np-h-full np-px-px np-flex np-items-center np-justify-center np-flex-col'>
                             <div className='np-w-full np-relative' style={{ height: `${s * 2}px` }}>
+                                <GradientEditorRail grips={internalGrips} onAddGrip={handleAddGrip} />
                                 {internalGrips.map((grip, i) => {
                                     return (
                                         <GradientEditorGrip
