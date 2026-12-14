@@ -61,7 +61,7 @@
         "@types/three": "^0.187.0",
         "@typescript-eslint/eslint-plugin": "^8.75.0",
         "@typescript-eslint/parser": "^8.72.1",
-        "@vitejs/plugin-react": "^6.3.0",
+        "@vitejs/plugin-react": "^6.3.1",
         "autoprefixer": "^10.7.1",
         "concurrently": "^10.1.0",
         "copyfiles": "^2.4.1",
@@ -77,6 +77,6 @@
         "tsc-watch": "^7.2.1",
         "tsup": "^9.0.0",
         "typescript": "6.0.3",
-        "vite": "^8.4.1"
+        "vite": "^8.4.2"
     }
 }
