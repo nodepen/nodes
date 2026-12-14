@@ -20,6 +20,11 @@ updates:
         patterns:
           - "immer"
           - "zustand"
+      vite:
+        patterns:
+          - "vite"
+          - "vite-*"
+          - "@vitejs/*"
     ignore:
       # Tailwind 3
       - dependency-name: "tailwindcss"
