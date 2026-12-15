@@ -9,6 +9,7 @@ type Props = React.PropsWithChildren<{
     tooltip?: string
     height: number
     width?: number
+    immediate?: boolean
     onOpen: () => void
     onClose: () => void
 }>
@@ -26,9 +27,13 @@ export const SidebarPanel = ({ children, ...props }: Props) => {
         tooltip = label,
         width = 272,
         height,
+        immediate = false,
         onOpen,
         onClose
     } = props
+
+    // Each class list is written out whole below, so tailwind finds it in the source.
+    const transition = (properties: string) => immediate ? 'np-transition-none' : `${properties} np-duration-300 np-ease-out`
 
     const handleClickIcon = () => {
         if (isOpen) {
@@ -40,7 +45,7 @@ export const SidebarPanel = ({ children, ...props }: Props) => {
 
     return (
         <div
-            className={`${isOpen ? 'np-rounded-md' : 'np-rounded-[16px]'} np-relative np-shrink-0 np-mb-2 np-bg-light np-shadow-main np-overflow-hidden np-pointer-events-auto np-transition-[width,height,border-radius,margin] np-duration-300 np-ease-out`}
+            className={`${isOpen ? 'np-rounded-md' : 'np-rounded-[16px]'} np-relative np-shrink-0 np-mb-2 np-bg-light np-shadow-main np-overflow-hidden np-pointer-events-auto ${transition('np-transition-[width,height,border-radius,margin]')}`}
             style={{
                 width: `${isOpen ? width : BUTTON_SIZE}px`,
                 height: `${isOpen ? height : BUTTON_SIZE}px`,
@@ -49,11 +54,11 @@ export const SidebarPanel = ({ children, ...props }: Props) => {
             }}
         >
             <div
-                className='np-absolute np-left-0 np-flex np-flex-col np-transition-[top] np-duration-300 np-ease-out'
+                className={`np-absolute np-left-0 np-flex np-flex-col ${transition('np-transition-[top]')}`}
                 style={{ width: `${width}px`, height: `${height}px`, top: `${isOpen ? 0 : -OPEN_INSET_Y}px`, paddingTop: `${OPEN_INSET_Y}px` }}
             >
                 <div
-                    className='np-w-full np-shrink-0 np-flex np-items-center np-justify-start np-transition-[padding] np-duration-300 np-ease-out'
+                    className={`np-w-full np-shrink-0 np-flex np-items-center np-justify-start ${transition('np-transition-[padding]')}`}
                     style={{ height: `${HEADER_HEIGHT}px`, paddingLeft: `${isOpen ? OPEN_INSET_X : 0}px` }}
                 >
                     <CircleButton size='sm' tooltip={isOpen ? '' : tooltip} tooltipDirection='right' tooltipAnchor='left' tooltipGap={9} onClick={handleClickIcon}>
