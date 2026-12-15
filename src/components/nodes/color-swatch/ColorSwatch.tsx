@@ -75,7 +75,7 @@ const ColorSwatch = ({ id, template }: ColorSwatchProps) => {
         })
     }, [isEditable, pageSpaceToOverlaySpace, id])
 
-    const rightClickRef = useRightClick(handleRightClick, true)
+    const rightClickRef = useRightClick<SVGGElement>(handleRightClick, true)
 
     const handleCloseColorPicker = useCallback(() => {
         setShowColorPicker(false)

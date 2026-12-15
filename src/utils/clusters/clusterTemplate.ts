@@ -10,5 +10,6 @@ export const CLUSTER_TEMPLATE: Omit<NodePen.NodeTemplate, 'inputs' | 'outputs'> 
     category: 'Nodes',
     subcategory: 'Cluster',
     isObsolete: false,
+    isHidden: true,
     toggles: []
 }

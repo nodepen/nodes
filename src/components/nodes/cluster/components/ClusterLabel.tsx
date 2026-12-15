@@ -16,8 +16,9 @@ const getVersionLabel = (cluster: NodePen.DocumentCluster | null | undefined): s
         return ''
     }
 
+    // Live cluster labels (unit tests)
     if (cluster.ref.versionId === null) {
-        return 'Live'
+        return ''
     }
 
     const index = cluster.meta?.documentVersionIndex
@@ -40,6 +41,8 @@ export const ClusterLabel = ({ node }: ClusterLabelProps) => {
     const name = cluster?.ref ? cluster.meta?.documentName ?? '' : 'Empty Cluster'
     const versionLabel = getVersionLabel(cluster)
 
+    const isLive = !!cluster?.ref && cluster.ref.versionId === null
+
     const centerY = position.y + nodeHeight + CLUSTER_LABEL_EXTRA_HEIGHT / 2
 
     return (
@@ -59,10 +62,10 @@ export const ClusterLabel = ({ node }: ClusterLabelProps) => {
             <NodeLabelsUnderlayPortal>
                 <text
                     className="np-font-sans np-select-none np-pointer-events-none"
-                    x={position.x + CLUSTER_LABEL_PADDING_X}
+                    x={isLive ? position.x + nodeWidth / 2 : position.x + CLUSTER_LABEL_PADDING_X}
                     y={centerY + 1}
                     dominantBaseline="middle"
-                    textAnchor="start"
+                    textAnchor={isLive ? 'middle' : 'start'}
                     fill={COLORS.DARK}
                     fontSize={NODE_VALUE_FONT_SIZE}
                 >

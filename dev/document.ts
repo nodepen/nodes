@@ -1372,4 +1372,181 @@ const gradientDoc: NodePenDocument = {
     }
 }
 
-export const doc = gradientDoc
+const unitTestsDoc: NodePenDocument = {
+    id: 'unit-tests',
+    version: 1 as const,
+    clusters: {
+        '0c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f': {
+            instanceId: '0c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f',
+            // Live cluster: null versionId means "use latest"
+            ref: {
+                documentId: 'test-script',
+                versionId: null
+            },
+            meta: {
+                documentName: 'Test Script',
+                documentThumbnailUrl: '',
+                documentVersionIndex: null
+            },
+            nodeInstanceId: '5b8e2f41-9c3a-4d7e-b6f0-1a2c3d4e5f60'
+        }
+    },
+    nodes: {
+        // Number (A)
+        'd4e6f8b0-5e7a-4c9b-8d3f-4b6e8a0c2d54': {
+            instanceId: 'd4e6f8b0-5e7a-4c9b-8d3f-4b6e8a0c2d54',
+            templateId: '3e8ca6be-fda8-4aaf-b5c0-3c54c8bb7312',
+            position: { x: 218, y: 210 },
+            dimensions: { width: 152, height: 32 },
+            status: { isVisible: true, isEnabled: true, isProvisional: false },
+            anchors: {
+                labelDeltaX: { dx: 21, dy: 0 },
+                output: { dx: 152, dy: 16 },
+                input: { dx: 0, dy: 16 },
+            },
+            sources: { input: [] },
+            values: {
+                output: {
+                    branches: [],
+                    stats: {
+                        branchCount: 0,
+                        branchValueCountDomain: [0, 0],
+                        treeStructure: 'empty',
+                        valueCount: 0,
+                        valueTypes: [],
+                    },
+                },
+            },
+            inputs: { input: 0 },
+            outputs: { output: 0 },
+            portConfigurations: {
+                input: { label: null, flags: [] },
+                output: { label: null, flags: [] },
+            },
+        },
+        // Number (B)
+        'e5f7a9c1-6f8b-4dac-9e4a-5c7f9b1d3e65': {
+            instanceId: 'e5f7a9c1-6f8b-4dac-9e4a-5c7f9b1d3e65',
+            templateId: '3e8ca6be-fda8-4aaf-b5c0-3c54c8bb7312',
+            position: { x: 218, y: 250 },
+            dimensions: { width: 152, height: 32 },
+            status: { isVisible: true, isEnabled: true, isProvisional: false },
+            anchors: {
+                labelDeltaX: { dx: 21, dy: 0 },
+                output: { dx: 152, dy: 16 },
+                input: { dx: 0, dy: 16 },
+            },
+            sources: { input: [] },
+            values: {
+                output: {
+                    branches: [],
+                    stats: {
+                        branchCount: 0,
+                        branchValueCountDomain: [0, 0],
+                        treeStructure: 'empty',
+                        valueCount: 0,
+                        valueTypes: [],
+                    },
+                },
+            },
+            inputs: { input: 0 },
+            outputs: { output: 0 },
+            portConfigurations: {
+                input: { label: null, flags: [] },
+                output: { label: null, flags: [] },
+            },
+        },
+        // Cluster: Test Script (live)
+        '5b8e2f41-9c3a-4d7e-b6f0-1a2c3d4e5f60': {
+            instanceId: '5b8e2f41-9c3a-4d7e-b6f0-1a2c3d4e5f60',
+            templateId: 'cluster',
+            position: { x: 450, y: 200 },
+            dimensions: { width: 216, height: 92 },
+            status: { isVisible: true, isEnabled: true, isProvisional: false },
+            anchors: {
+                labelDeltaX: { dx: 108, dy: 0 },
+                'a1f3c5e7-2b4d-4f68-9a0c-1e3b5d7f9a21': { dx: 0, dy: 26 },
+                'b2e4d6f8-3c5e-4a79-8b1d-2f4c6e8a0b32': { dx: 0, dy: 66 },
+                'c3d5e7a9-4d6f-4b8a-9c2e-3a5d7f9b1c43': { dx: 216, dy: 46 },
+            },
+            sources: {
+                'a1f3c5e7-2b4d-4f68-9a0c-1e3b5d7f9a21': [{ nodeInstanceId: 'd4e6f8b0-5e7a-4c9b-8d3f-4b6e8a0c2d54', portInstanceId: 'output' }],
+                'b2e4d6f8-3c5e-4a79-8b1d-2f4c6e8a0b32': [{ nodeInstanceId: 'e5f7a9c1-6f8b-4dac-9e4a-5c7f9b1d3e65', portInstanceId: 'output' }],
+            },
+            values: {
+                'a1f3c5e7-2b4d-4f68-9a0c-1e3b5d7f9a21': {
+                    branches: [],
+                    stats: {
+                        branchCount: 0,
+                        branchValueCountDomain: [0, 0],
+                        treeStructure: 'empty',
+                        valueCount: 0,
+                        valueTypes: [],
+                    },
+                },
+                'b2e4d6f8-3c5e-4a79-8b1d-2f4c6e8a0b32': {
+                    branches: [],
+                    stats: {
+                        branchCount: 0,
+                        branchValueCountDomain: [0, 0],
+                        treeStructure: 'empty',
+                        valueCount: 0,
+                        valueTypes: [],
+                    },
+                },
+            },
+            inputs: { 'a1f3c5e7-2b4d-4f68-9a0c-1e3b5d7f9a21': 0, 'b2e4d6f8-3c5e-4a79-8b1d-2f4c6e8a0b32': 1 },
+            outputs: { 'c3d5e7a9-4d6f-4b8a-9c2e-3a5d7f9b1c43': 0 },
+            portConfigurations: {
+                'a1f3c5e7-2b4d-4f68-9a0c-1e3b5d7f9a21': { label: 'A', typeName: 'number', access: 'item', flags: [] },
+                'b2e4d6f8-3c5e-4a79-8b1d-2f4c6e8a0b32': { label: 'B', typeName: 'number', access: 'item', flags: [] },
+                'c3d5e7a9-4d6f-4b8a-9c2e-3a5d7f9b1c43': { label: 'R', typeName: 'number', access: 'item', flags: [] },
+            },
+        },
+        // Number (R)
+        'f6a8b0d2-7a9c-4ebd-8f5b-6d8a0c2e4f76': {
+            instanceId: 'f6a8b0d2-7a9c-4ebd-8f5b-6d8a0c2e4f76',
+            templateId: '3e8ca6be-fda8-4aaf-b5c0-3c54c8bb7312',
+            position: { x: 746, y: 230 },
+            dimensions: { width: 152, height: 32 },
+            status: { isVisible: true, isEnabled: true, isProvisional: false },
+            anchors: {
+                labelDeltaX: { dx: 21, dy: 0 },
+                output: { dx: 152, dy: 16 },
+                input: { dx: 0, dy: 16 },
+            },
+            sources: { input: [{ nodeInstanceId: '5b8e2f41-9c3a-4d7e-b6f0-1a2c3d4e5f60', portInstanceId: 'c3d5e7a9-4d6f-4b8a-9c2e-3a5d7f9b1c43' }] },
+            values: {
+                output: {
+                    branches: [],
+                    stats: {
+                        branchCount: 0,
+                        branchValueCountDomain: [0, 0],
+                        treeStructure: 'empty',
+                        valueCount: 0,
+                        valueTypes: [],
+                    },
+                },
+            },
+            inputs: { input: 0 },
+            outputs: { output: 0 },
+            portConfigurations: {
+                input: { label: null, flags: [] },
+                output: { label: null, flags: [] },
+            },
+        },
+    },
+    groups: {},
+    meta: {
+        name: 'Unit Tests'
+    },
+    controls: {
+        input: {},
+        output: {}
+    },
+    settings: {
+        units: 'mm'
+    }
+}
+
+export const doc = unitTestsDoc

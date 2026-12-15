@@ -80,7 +80,7 @@ const ValueList = ({ id, template }: ValueListProps) => {
         })
     }, [isEditable, pageSpaceToOverlaySpace, id])
 
-    const rightClickRef = useRightClick(handleRightClick, true)
+    const rightClickRef = useRightClick<SVGGElement>(handleRightClick, true)
 
     const handleInputClick = useCallback((e: React.MouseEvent<SVGGElement>): void => {
         if (e.button !== 0) {

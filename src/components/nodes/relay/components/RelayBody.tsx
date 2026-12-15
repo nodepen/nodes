@@ -60,7 +60,7 @@ export const RelayBody = ({ node, template }: RelayBodyProps) => {
         })
     }, [])
 
-    const rightClickRef = useRightClick(handleContextMenu, true)
+    const rightClickRef = useRightClick<SVGGElement>(handleContextMenu, true)
 
     const handleLongHover = useCallback((e: PointerEvent): void => {
         const { pageX, pageY } = e

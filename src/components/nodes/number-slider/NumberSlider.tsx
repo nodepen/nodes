@@ -109,7 +109,7 @@ const NumberSlider = ({ id, template }: NumberSliderProps) => {
         })
     }, [isEditable])
 
-    const rightClickRef = useRightClick(handleRightClick)
+    const rightClickRef = useRightClick<SVGGElement>(handleRightClick)
 
     if (!node) {
         return null
