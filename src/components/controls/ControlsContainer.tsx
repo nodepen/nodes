@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { shallow } from 'zustand/shallow'
 import { Layer } from '@/views/common'
 import { useCallbacks, useDispatch, useStore } from '$'
@@ -147,6 +147,23 @@ const ControlsContainer = (): React.ReactElement | null => {
     }, [apply])
     const documentInfoPanelHeight = 240
 
+    const isGroupSelected = useStore((state) => state.registry.selection.groups.length > 0)
+    const wasGroupSelected = useRef(isGroupSelected)
+
+    const isInfoPanelOpen = showDocumentInfoPanel || isGroupSelected
+    const isInfoPanelImmediate = wasGroupSelected.current !== isGroupSelected
+
+    useEffect(() => {
+        wasGroupSelected.current = isGroupSelected
+    }, [isGroupSelected])
+
+    const handleCloseInfoPanel = useCallback(() => {
+        apply((state) => {
+            state.registry.selection.groups = []
+            state.ui.sidebar.isDocumentInfoOpen = false
+        })
+    }, [apply])
+
     const showTestsPanel = useStore((state) => state.ui.sidebar.isTestsOpen)
     const handleOpenTests = useCallback(() => {
         apply((state) => {
@@ -159,21 +176,6 @@ const ControlsContainer = (): React.ReactElement | null => {
         })
     }, [apply])
     const testsPanelHeight = 300
-
-    // Where the left column of sidebar panels starts
-    const layerRef = useRef<HTMLDivElement>(null)
-    const sidebarColumnRef = useRef<HTMLDivElement>(null)
-    const [sidebarColumnOrigin, setSidebarColumnOrigin] = useState<[number, number]>([44, 100])
-    useLayoutEffect(() => {
-        const layerEl = layerRef.current
-        const columnEl = sidebarColumnRef.current
-        if (!layerEl || !columnEl) {
-            return
-        }
-        const layerRect = layerEl.getBoundingClientRect()
-        const columnRect = columnEl.getBoundingClientRect()
-        setSidebarColumnOrigin([columnRect.left - layerRect.left, columnRect.top - layerRect.top])
-    }, [hideInterface])
 
     const showAgentPanel = useStore((state) => state.ui.sidebar.isAgentOpen)
     const [agentPanelPosition, setAgentPanelPosition] = useState<[number, number]>([0, 0])
@@ -202,24 +204,7 @@ const ControlsContainer = (): React.ReactElement | null => {
         'error': COLORS.ERROR
     }
 
-    const isSelectionMenuOpen = useStore((state) => state.registry.selection.groups.length === 1)
-    // The left column stacks Document Info, Script Controls, then Unit Tests, each opening in place and pushing
-    // what follows down. The selection menu floats under wherever that column ends up.
     const showDocumentControlsButton = enableDocumentControls || !hideControls
-    const sidebarColumnItems: [visible: boolean, open: boolean, height: number][] = [
-        [true, showDocumentInfoPanel, documentInfoPanelHeight],
-        [showDocumentControlsButton, showDocumentControlsPanel, documentControlsHeight],
-        [enableUnitTests, showTestsPanel, testsPanelHeight]
-    ]
-    const sidebarColumnHeight = sidebarColumnItems.reduce((total, [visible, open, height]) => {
-        if (!visible) {
-            return total
-        }
-        // Open panels reach 2px above the button; every panel carries an 8px bottom margin.
-        return total + (open ? height - 2 : 32) + 8
-    }, 0)
-    const [sidebarColumnLeft, sidebarColumnTop] = sidebarColumnOrigin
-    const selectionMenuTop = sidebarColumnTop + sidebarColumnHeight + 8
 
     if (hideInterface) {
         return null
@@ -227,7 +212,7 @@ const ControlsContainer = (): React.ReactElement | null => {
 
     return (
         <Layer id="np-controls-layer" z={90}>
-            <div ref={layerRef} className="np-w-full np-h-full np-relative">
+            <div className="np-w-full np-h-full np-relative">
                 <div className='np-w-full np-h-full np-absolute np-z-50 np-top-0 np-left-0'>
                     <div className='np-invisible md:np-visible np-w-full np-h-full np-relative'>
                         <ExpandablePanel isOpen={showComponentLibraryPanel} from={componentLibraryPosition} height={220} bottom={38}>
@@ -235,9 +220,6 @@ const ControlsContainer = (): React.ReactElement | null => {
                         </ExpandablePanel>
                         <ExpandablePanel isOpen={showParameterLibraryPanel} from={parameterLibraryPosition} height={260} bottom={38}>
                             <ParameterLibrary />
-                        </ExpandablePanel>
-                        <ExpandablePanel showImmediate isOpen={isSelectionMenuOpen} from={[sidebarColumnLeft + 16, sidebarColumnTop + 16]} height={196} top={selectionMenuTop}>
-                            <DocumentSelection />
                         </ExpandablePanel>
                         <ExpandablePanel isOpen={showAgentPanel} from={agentPanelPosition} height={400} width={300} bottom={38} side='right'>
                             <AgentPanel />
@@ -306,17 +288,18 @@ const ControlsContainer = (): React.ReactElement | null => {
                         </div>
                     </div>
                     <div className='np-w-full np-flex-grow np-flex np-flex-col np-justify-end md:np-justify-start'>
-                        <div ref={sidebarColumnRef} className='np-w-full np-pl-11 np-pt-4 np-hidden md:np-flex np-flex-col np-items-start'>
-                            {/* <SidebarPanel
-                                isOpen={showDocumentInfoPanel}
+                        <div className='np-w-full np-pl-11 np-pt-4 np-hidden md:np-flex np-flex-col np-items-start'>
+                            <SidebarPanel
+                                isOpen={isInfoPanelOpen}
                                 icon={<DocumentInfoIcon />}
                                 label='Info'
                                 height={documentInfoPanelHeight}
+                                immediate={isInfoPanelImmediate}
                                 onOpen={handleOpenDocumentInfo}
-                                onClose={handleCloseDocumentInfo}
+                                onClose={isGroupSelected ? handleCloseInfoPanel : handleCloseDocumentInfo}
                             >
-                                <DocumentInfoPanel />
-                            </SidebarPanel> */}
+                                {isGroupSelected ? <DocumentSelection /> : <DocumentInfoPanel />}
+                            </SidebarPanel>
                             {showDocumentControlsButton ? (
                                 <SidebarPanel
                                     isOpen={showDocumentControlsPanel}
