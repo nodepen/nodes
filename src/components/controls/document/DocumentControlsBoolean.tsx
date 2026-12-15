@@ -32,7 +32,8 @@ export const DocumentControlsBoolean = ({ nodeInstanceId, portInstanceId, isDisa
     const { apply } = useDispatch()
 
     const currentDataTree = usePortValues(nodeInstanceId, portInstanceId)
-    const currentValue = tryGetSingleValue(currentDataTree ?? undefined)?.value
+    const singleValue = tryGetSingleValue(currentDataTree ?? undefined)
+    const currentValue = (singleValue?.value ?? singleValue?.description)?.toString().toLowerCase()
 
     const hasMultipleValues = (currentDataTree?.stats?.valueCount ?? 0) > 1
 
