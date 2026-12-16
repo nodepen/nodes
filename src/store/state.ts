@@ -416,7 +416,8 @@ export const initialState: NodesAppState = {
             enableSignUpButton: false,
             enableAgentButton: false,
             enableClusters: false,
-            enableUnitTests: false
+            enableUnitTests: false,
+            enableInfo: true
         },
         flags: {
             isEditable: true,

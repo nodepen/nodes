@@ -61,7 +61,7 @@ export const GenericNodeBody = ({ node, template }: GenericNodeBodyProps) => {
         })
     }, [])
 
-    const rightClickRef = useRightClick(handleContextMenu, true)
+    const rightClickRef = useRightClick<SVGGElement>(handleContextMenu, true)
 
     const o = 4
 

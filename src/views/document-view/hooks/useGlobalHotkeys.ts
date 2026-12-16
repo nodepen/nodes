@@ -11,6 +11,7 @@ import { useIsEditable } from '@/hooks/useIsEditable'
 import { newGuid } from '@/utils/common'
 import { COLORS } from '@/constants'
 import { getClusterByNodeInstanceId } from '@/utils/clusters/getClusterForNode'
+import { isLiveCluster } from '@/utils/clusters/isLiveCluster'
 import { copySelectionToClipboard } from '@/store/utils/clipboard'
 
 export const useGlobalHotkeys = () => {
@@ -96,10 +97,17 @@ export const useGlobalHotkeys = () => {
                         return
                     }
 
-                    const deletedIds = new Set(state.registry.selection.nodes)
+                    const deletedIds = new Set(state.registry.selection.nodes.filter((id) => (
+                        // Live clusters are used for unit tests and cannot be deleted
+                        !isLiveCluster(getClusterByNodeInstanceId(state.document, id))
+                    )))
+
+                    if (deletedIds.size === 0 && state.registry.selection.groups.length === 0) {
+                        return
+                    }
 
                     // Delete selected nodes
-                    for (const id of state.registry.selection.nodes) {
+                    for (const id of deletedIds) {
                         for (const [controlId, control] of Object.entries(state.document.controls.input)) {
                             if (control.ref.nodeInstanceId === id) {
                                 delete state.document.controls.input[controlId]

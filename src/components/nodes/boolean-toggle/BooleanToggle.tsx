@@ -92,7 +92,7 @@ const BooleanToggle = ({ id, template }: BooleanToggleProps) => {
         })
     }, [isEditable])
 
-    const rightClickRef = useRightClick(handleRightClick, true)
+    const rightClickRef = useRightClick<SVGGElement>(handleRightClick, true)
 
     if (!node) {
         return null

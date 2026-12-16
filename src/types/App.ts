@@ -9,7 +9,7 @@ export type AppFlags = {
     isHomePage?: boolean
     // If true, will open the editor with the model already expanded full-width (not full bleed)
     defaultOpenModel?: boolean
-    // If true, will open the document with controls already expanded
+    // If true, will open the document with controls (and the info panel, if enabled) already expanded
     defaultOpenControls?: boolean
     // If true, will hide all UI elements except for the graph or model view, if either is enabled.
     hideInterface?: boolean
@@ -36,5 +36,6 @@ export type AppFeatures = {
     enableSignUpButton: boolean
     enableAgentButton: boolean
     enableClusters: boolean
-    enableUnitTests?: boolean
+    enableUnitTests: boolean
+    enableInfo: boolean
 }

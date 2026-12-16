@@ -88,7 +88,8 @@ const flags = {
 const features = {
     enableAgentButton: true,
     enableClusters: true,
-    enableUnitTests: true
+    enableUnitTests: true,
+    enableInfo: true
 }
 
 const preferences = {

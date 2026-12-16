@@ -43,6 +43,7 @@ const ControlsContainer = (): React.ReactElement | null => {
     const enableSignUpButton = useFeatureFlag('enableSignUpButton')
     const enableAgentButton = useFeatureFlag('enableAgentButton')
     const enableUnitTests = useFeatureFlag('enableUnitTests')
+    const enableInfo = useFeatureFlag('enableInfo')
 
     const isEditable = useIsEditable()
 
@@ -117,9 +118,10 @@ const ControlsContainer = (): React.ReactElement | null => {
         if (defaultOpenControls) {
             apply((state) => {
                 state.ui.sidebar.isDocumentControlsOpen = true
+                state.ui.sidebar.isDocumentInfoOpen = enableInfo
             })
         }
-    }, [defaultOpenControls])
+    }, [defaultOpenControls, enableInfo])
     const documentControlsHeight = useStore((state) => {
         const inputCount = Object.keys(state.document.controls.input ?? {}).length
         const outputCount = Object.keys(state.document.controls.output ?? {}).length
@@ -289,17 +291,19 @@ const ControlsContainer = (): React.ReactElement | null => {
                     </div>
                     <div className='np-w-full np-flex-grow np-flex np-flex-col np-justify-end md:np-justify-start'>
                         <div className='np-w-full np-pl-11 np-pt-4 np-hidden md:np-flex np-flex-col np-items-start'>
-                            <SidebarPanel
-                                isOpen={isInfoPanelOpen}
-                                icon={<DocumentInfoIcon />}
-                                label='Info'
-                                height={documentInfoPanelHeight}
-                                immediate={isInfoPanelImmediate}
-                                onOpen={handleOpenDocumentInfo}
-                                onClose={isGroupSelected ? handleCloseInfoPanel : handleCloseDocumentInfo}
-                            >
-                                {isGroupSelected ? <DocumentSelection /> : <DocumentInfoPanel />}
-                            </SidebarPanel>
+                            {enableInfo ? (
+                                <SidebarPanel
+                                    isOpen={isInfoPanelOpen}
+                                    icon={<DocumentInfoIcon />}
+                                    label='Info'
+                                    height={documentInfoPanelHeight}
+                                    immediate={isInfoPanelImmediate}
+                                    onOpen={handleOpenDocumentInfo}
+                                    onClose={isGroupSelected ? handleCloseInfoPanel : handleCloseDocumentInfo}
+                                >
+                                    {isGroupSelected ? <DocumentSelection /> : <DocumentInfoPanel />}
+                                </SidebarPanel>
+                            ) : null}
                             {showDocumentControlsButton ? (
                                 <SidebarPanel
                                     isOpen={showDocumentControlsPanel}
