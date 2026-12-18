@@ -46,7 +46,7 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
 
     const overlaySpaceToWorldSpace = useOverlaySpaceToWorldSpace()
 
-    const numberSlider = useMemo(() => templates.find((template) => template.guid === COMPONENTS.NUMBER_SLIDER), [templates])
+    const numberSlider = useMemo(() => templates.find((template) => template.guid === COMPONENTS.GH.NUMBER_SLIDER), [templates])
 
     const menuWidth = 300
     const menuHeight = 40
@@ -84,9 +84,11 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
         debounceUpdateActiveSearchQuery()
     }, [searchQuery])
 
+    const language = useStore((state) => state.document.meta.language)
+
     const shortcutMatch = useMemo(() => {
-        return tryMatchTextSearch(searchQuery ?? '')
-    }, [searchQuery, templates])
+        return tryMatchTextSearch(searchQuery ?? '', language)
+    }, [searchQuery, templates, language])
 
     const handleAddNodeFromShortcut = useCallback(() => {
         if (!shortcutMatch) {
@@ -120,9 +122,11 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
                 if (shortcutMatch.config.textContent?.length && shortcutMatch.config.textContent.length < 8) {
                     node.dimensions.width = 100
                     node.dimensions.height = 40
-                    node.anchors['input'] = {
-                        dx: 0,
-                        dy: node.dimensions.height / 2
+                    if ('input' in node.inputs) {
+                        node.anchors['input'] = {
+                            dx: 0,
+                            dy: node.dimensions.height / 2
+                        }
                     }
                     node.anchors['output'] = {
                         dx: node.dimensions.width,

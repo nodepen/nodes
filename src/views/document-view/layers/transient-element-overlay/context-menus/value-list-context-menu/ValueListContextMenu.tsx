@@ -9,6 +9,7 @@ import { getIconAsImage } from '@/utils/templates'
 import { Dialog } from '@/views/components'
 import { ValueListOptionsForm } from '@/components/nodes/value-list/forms/ValueListOptionsForm'
 import { PinButton } from '../port-context-menu/buttons'
+import { getValueListConfig } from '@/utils/nodes/getControlConfigs'
 
 type ValueListContextMenuProps = {
     position: ContextMenu['position']
@@ -47,7 +48,7 @@ const ValueListContextMenu = ({ position, context }: ValueListContextMenuProps) 
             ) : null}
             {showEditDialog ? (
                 <Dialog onClose={handleCloseDialog}>
-                    <ValueListOptionsForm node={node} config={node.nodeConfiguration as NodePen.ValueListConfig} onClose={handleCloseDialog} />
+                    <ValueListOptionsForm node={node} config={getValueListConfig(node)} onClose={handleCloseDialog} />
                 </Dialog>
             ) : null}
         </>

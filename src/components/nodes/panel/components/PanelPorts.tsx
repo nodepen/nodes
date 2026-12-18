@@ -13,7 +13,8 @@ export const PanelPorts = ({ node, template }: PanelPortsProps) => {
 
     return (
         <>
-            <PanelPort nodeInstanceId={id} portInstanceId='input' template={getPanelPortTemplate(template, 'input')} />
+            {/* Grasshopper 2's Text Input takes no wires, so its node has no input. */}
+            {'input' in node.inputs ? <PanelPort nodeInstanceId={id} portInstanceId='input' template={getPanelPortTemplate(template, 'input')} /> : null}
             <PanelPort nodeInstanceId={id} portInstanceId='output' template={getPanelPortTemplate(template, 'output')} />
         </>
     )

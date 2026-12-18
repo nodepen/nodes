@@ -1,6 +1,5 @@
 import type * as NodePen from '@/types'
 import { useStore } from '$'
-import { COMPONENTS } from '@/constants'
 import NumberSliderPort from './NumberSliderPort'
 import { getNumberSliderPortTemplate } from '@/utils/templates/getGenericParameterDefinition'
 
@@ -9,7 +8,7 @@ type NumberSliderPortsProps = {
 }
 
 export const NumberSliderPorts = ({ node }: NumberSliderPortsProps) => {
-    const template = useStore.getState().templates[COMPONENTS.NUMBER_SLIDER]
+    const template = useStore.getState().templates[node.templateId]
 
     return (
         <>

@@ -4,6 +4,7 @@ import { COLORS, DIMENSIONS } from '@/constants'
 import { useNodeInternalState } from '../../context/node-state'
 import { useDraggableNode, useSelectableNode } from '../../hooks'
 import { useIsEditable } from '@/hooks/useIsEditable'
+import { getValueListConfig } from '@/utils/nodes/getControlConfigs'
 
 const { NODE_INTERNAL_PADDING, NODE_LABEL_FONT_SIZE } = DIMENSIONS
 
@@ -18,7 +19,7 @@ export const ValueListInput = ({ node, onClick }: ValueListInputProps) => {
     const isEditable = useIsEditable()
 
     const { dimensions, instanceId: id } = node
-    const { items } = node.nodeConfiguration as NodePen.ValueListConfig
+    const { items } = getValueListConfig(node)
 
     const currentLabel = items.find((item) => item.isSelected)?.name ?? ''
 

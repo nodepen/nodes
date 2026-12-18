@@ -1,6 +1,7 @@
 import type * as NodePen from '@/types'
 import { DIMENSIONS } from '@/constants'
 import { useNodeInternalState } from '../../context/node-state'
+import { getColorSwatchConfig } from '@/utils/nodes/getControlConfigs'
 
 const { NODE_INTERNAL_PADDING } = DIMENSIONS
 
@@ -13,7 +14,7 @@ export const ColorSwatchColor = ({ node }: ColorSwatchColorProps) => {
     const { position } = useNodeInternalState()
 
     const { width, height } = node.dimensions
-    const { r, g, b } = node.nodeConfiguration as NodePen.ColorSwatchConfig
+    const { r, g, b } = getColorSwatchConfig(node)
 
     const radius = Math.min(width, height) / 2
 

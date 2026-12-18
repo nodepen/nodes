@@ -17,6 +17,7 @@ import { Dialog, ColorPicker } from "@/views/components"
 import type { RGB } from "@/utils/color"
 import { GenericParameterIcon } from "../generic-parameter/GenericParameterIcon"
 import { ColorSwatchIcon } from "./components/ColorSwatchIcon"
+import { getColorSwatchConfig } from '@/utils/nodes/getControlConfigs'
 
 type ColorSwatchProps = {
     id: string
@@ -103,7 +104,7 @@ const ColorSwatch = ({ id, template }: ColorSwatchProps) => {
         return null
     }
 
-    const config = node.nodeConfiguration as NodePen.ColorSwatchConfig
+    const config = getColorSwatchConfig(node)
 
     return (
         <NodeInternalStateProvider value={internalState}>

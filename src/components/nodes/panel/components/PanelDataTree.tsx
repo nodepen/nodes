@@ -23,7 +23,7 @@ export const PanelDataTree = ({ node, onScrollStart, onScrollEnd }: PanelDataPro
 
     const containerRef = useRef<HTMLDivElement>(null)
 
-    const source = node.sources['input'].at(0)
+    const source = node.sources['input']?.at(0)
     const values = usePortValues(source?.nodeInstanceId, source?.portInstanceId)
 
     const [isDialogOpen, setIsDialogOpen] = useState(false)

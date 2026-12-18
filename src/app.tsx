@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect } from 'react'
 import type * as NodePen from '@/types'
 import { useDispatch, useStore } from '$'
 import type { NodesAppCallbacks } from '$'
-import { DEFAULT_DOCUMENT_PREFERENCES } from '@/constants'
+import { DEFAULT_DOCUMENT_PREFERENCES, LANGUAGE_DOCUMENT_PREFERENCES } from '@/constants'
 import { deepEqual } from '@/utils/common'
 import { ControlsContainer } from '@/components'
 import { PseudoShadowsContainer } from './views/common'
@@ -62,9 +62,11 @@ export const NodesApp = ({
         loadTemplates(templates ?? [])
     }, [templates])
 
+    const language = document.meta?.language ?? 'gh'
+
     useEffect(() => {
-        loadPreferences({ ...DEFAULT_DOCUMENT_PREFERENCES, ...preferences })
-    }, [preferences])
+        loadPreferences({ ...DEFAULT_DOCUMENT_PREFERENCES, ...LANGUAGE_DOCUMENT_PREFERENCES[language], ...preferences })
+    }, [preferences, language])
 
     useEffect(() => {
         apply((state) => {

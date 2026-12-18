@@ -6,6 +6,7 @@ import { MenuBody, MenuButton } from '../../common'
 import { useDispatch, useStore } from '$'
 import { STYLES } from '@/constants'
 import { expireSolution } from '@/store/utils'
+import { getValueListConfig } from '@/utils/nodes/getControlConfigs'
 
 type ValueListOptionsContextMenuProps = {
     position: ContextMenu['position']
@@ -27,7 +28,11 @@ const ValueListOptionsContextMenu = ({ position, context }: ValueListOptionsCont
                 return
             }
 
-            const config = node.nodeConfiguration as NodePen.ValueListConfig
+            const config = node.nodeConfiguration as NodePen.ValueListConfig | undefined
+
+            if (!config) {
+                return
+            }
 
             config.items.forEach((item, i) => {
                 item.isSelected = i === index
@@ -48,7 +53,7 @@ const ValueListOptionsContextMenu = ({ position, context }: ValueListOptionsCont
         return null
     }
 
-    const { items } = node.nodeConfiguration as NodePen.ValueListConfig
+    const { items } = getValueListConfig(node)
 
     return (
         <MenuBody position={position}>
