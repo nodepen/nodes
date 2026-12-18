@@ -3,7 +3,7 @@ import { useStore } from '$'
 import { COLORS, DIMENSIONS } from '@/constants'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useNodeInternalState } from '../../context/node-state'
-import { useIsEditable } from '@/hooks/useIsEditable'
+import { getPanelConfig } from '@/utils/nodes/getControlConfigs'
 
 const {
     NODE_INTERNAL_PADDING
@@ -12,16 +12,16 @@ const {
 type PanelInputProps = {
     node: NodePen.DocumentNode
     isActive: boolean
+    /** False for a panel nobody types in (Grasshopper 2's Panel), wherever the document is editable. */
+    isEditable: boolean
     onSubmit: (value: string) => void
 }
 
-export const PanelInput = ({ node, isActive, onSubmit }: PanelInputProps) => {
+export const PanelInput = ({ node, isActive, isEditable, onSubmit }: PanelInputProps) => {
     const { position } = useNodeInternalState()
 
-    const isEditable = useIsEditable()
-
     const { dimensions } = node
-    const { textContent, multilineData } = node.nodeConfiguration as NodePen.PanelConfig
+    const { textContent, multilineData } = getPanelConfig(node)
 
     const isSelected = useStore((state) => state.registry.selection.nodes.includes(node.instanceId))
 

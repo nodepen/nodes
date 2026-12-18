@@ -46,7 +46,7 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
 
     const overlaySpaceToWorldSpace = useOverlaySpaceToWorldSpace()
 
-    const numberSlider = useMemo(() => templates.find((template) => template.guid === COMPONENTS.NUMBER_SLIDER), [templates])
+    const numberSlider = useMemo(() => templates.find((template) => template.guid === COMPONENTS.GH.NUMBER_SLIDER), [templates])
 
     const menuWidth = 300
     const menuHeight = 40
@@ -84,9 +84,11 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
         debounceUpdateActiveSearchQuery()
     }, [searchQuery])
 
+    const language = useStore((state) => state.document.meta.language)
+
     const shortcutMatch = useMemo(() => {
-        return tryMatchTextSearch(searchQuery ?? '')
-    }, [searchQuery, templates])
+        return tryMatchTextSearch(searchQuery ?? '', language)
+    }, [searchQuery, templates, language])
 
     const handleAddNodeFromShortcut = useCallback(() => {
         if (!shortcutMatch) {
@@ -120,9 +122,11 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
                 if (shortcutMatch.config.textContent?.length && shortcutMatch.config.textContent.length < 8) {
                     node.dimensions.width = 100
                     node.dimensions.height = 40
-                    node.anchors['input'] = {
-                        dx: 0,
-                        dy: node.dimensions.height / 2
+                    if ('input' in node.inputs) {
+                        node.anchors['input'] = {
+                            dx: 0,
+                            dy: node.dimensions.height / 2
+                        }
                     }
                     node.anchors['output'] = {
                         dx: node.dimensions.width,
@@ -213,43 +217,40 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
     const [preferHoverSelection, setPreferHoverSelection] = useState(false)
     const visibleSelection = preferHoverSelection ? null : internalSelection
 
-    const currentOptions: SearchOption[] = searchQuery?.length && activeSearchQuery?.length ?
-        !!shortcutMatch ? [
-            // Shortcut result
-            {
-                type: 'add-shortcut',
-                match: shortcutMatch
-            },
-            ...(activeSearchQuery.length > 10 ? [
-                {
-                    type: 'agent-action' as const,
-                    action: 'ask' as const
-                },
-                {
-                    type: 'agent-action' as const,
-                    action: 'edit' as const
-                }
-            ] : [])
-        ] :
-            (searchResults.length && activeSearchQuery && activeSearchQuery.length < 14) ?
-                // Normal results
-                searchResults.map((template) => ({
-                    type: 'add-node',
-                    template
-                })) :
-                enableAgent ? [
-                    // Agent options
-                    {
-                        type: 'agent-action',
-                        action: 'ask'
-                    },
-                    {
-                        type: 'agent-action',
-                        action: 'edit'
-                    }
-                ] : [] : [
+    const isAgentQuery = activeSearchQuery?.trimStart().startsWith('>') ?? false
+    const agentMessage = isAgentQuery ? activeSearchQuery!.trimStart().slice(1).trim() : (activeSearchQuery ?? '')
+
+    const agentOptions: SearchOption[] = enableAgent && agentMessage.length > 0 ? [
+        { type: 'agent-action', action: 'ask' },
+        { type: 'agent-action', action: 'edit' },
+    ] : []
+
+    const getCurrentOptions = (): SearchOption[] => {
+        if (!searchQuery?.length || !activeSearchQuery?.length) {
             // No options
-        ]
+            return []
+        }
+
+        if (isAgentQuery) {
+            // Agent prompt (starts with '>')
+            return agentOptions
+        }
+
+        if (shortcutMatch) {
+            // Shortcut result
+            return [{ type: 'add-shortcut', match: shortcutMatch }]
+        }
+
+        if (searchResults.length) {
+            // Normal results
+            return searchResults.map((template) => ({ type: 'add-node', template }))
+        }
+
+        // Nothing else matched, fall back to agent options
+        return agentOptions
+    }
+
+    const currentOptions = getCurrentOptions()
 
     const handleAddNode = (template: NodePen.NodeTemplate): void => {
         if (isLocked(template.guid)) {
@@ -314,7 +315,7 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
                     state.registry.agent.bubbles[bubbleId] = {
                         type: action,
                         ref: React.createRef<HTMLDivElement>(),
-                        message: activeSearchQuery ?? '',
+                        message: agentMessage,
                         position: { x, y }
                     }
 
@@ -327,7 +328,7 @@ export const AddNodeContextMenu = ({ position: eventPosition }: AddNodeContextMe
                 break
             }
         }
-    }, [handleAddNode, handleAddNodeFromShortcut, activeSearchQuery, eventPosition])
+    }, [handleAddNode, handleAddNodeFromShortcut, agentMessage, eventPosition])
 
     const handleKeyDown = useCallback(
         (e: React.KeyboardEvent<HTMLDivElement>): void => {

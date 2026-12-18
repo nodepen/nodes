@@ -1,5 +1,4 @@
 import React, { useCallback, type ReactElement } from "react"
-import type * as NodePen from '@/types'
 import type { ContextMenu } from "../../types"
 import type { NumberSliderValueContextMenuContext } from "../../types/ContextMenuContext"
 import { useDispatch, useStore } from '$'
@@ -10,6 +9,7 @@ import { createSingleValue } from "@/utils/data-trees/createSingleValue"
 import { clamp } from '@/utils/numerics'
 import { expireSolution } from "@/store/utils"
 import { getDomainParameter } from "@/utils/numerics/domain"
+import { getNumberSliderConfig } from '@/utils/nodes/getNumberSliderConfig'
 
 const { INTERACTION_BUFFER } = DIMENSIONS
 
@@ -33,7 +33,7 @@ const NumberSliderContextMenu = ({ context }: ContextMenuProps) => {
 
     const { x, y } = slider.position
     const { width, height } = slider.dimensions
-    const { min, max, precision } = slider.nodeConfiguration as NodePen.NumberSliderConfig
+    const { min, max, precision } = getNumberSliderConfig(slider)
 
     const currentValue = tryGetSingleValue(slider.values['input'])?.value ?? tryGetSingleValue(slider.values['output'])?.value
     const t = getDomainParameter([min, max], Number.parseFloat(currentValue ?? '0'))

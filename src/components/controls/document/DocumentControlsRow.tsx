@@ -20,6 +20,8 @@ import { DocumentControlsBooleanToggle } from './DocumentControlsBooleanToggle'
 import { DocumentControlsColorSwatch } from './DocumentControlsColorSwatch'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { useFlag } from '@/hooks/useFlag'
+import { getNumberSliderConfig } from '@/utils/nodes/getNumberSliderConfig'
+import { getColorSwatchConfig, getValueListConfig } from '@/utils/nodes/getControlConfigs'
 
 type DocumentControlsRowProps = {
     nodeInstanceId: string
@@ -47,7 +49,7 @@ export const DocumentControlsRow = ({ nodeInstanceId, portInstanceId, controlTyp
     const currentDataTree = usePortValues(nodeInstanceId, portInstanceId)
     const currentValue = tryGetSingleValue(currentDataTree ?? undefined)
 
-    const isFilePathOutput = useStore((state) => controlType === 'output' && state.document.nodes[nodeInstanceId]?.templateId === COMPONENTS.FILE_PATH)
+    const isFilePathOutput = useStore((state) => controlType === 'output' && state.document.nodes[nodeInstanceId]?.templateId === COMPONENTS.GH.FILE_PATH)
 
     const valueType = (isFilePathOutput ? 'file path' : (currentValue?.type ?? portTemplate?.typeName ?? 'string')) as NodePen.DataTreeValueType
 
@@ -61,7 +63,7 @@ export const DocumentControlsRow = ({ nodeInstanceId, portInstanceId, controlTyp
             return null
         }
 
-        return node.nodeConfiguration as NodePen.NumberSliderConfig
+        return getNumberSliderConfig(node)
     })
 
     const valueListConfig = useStore((state) => {
@@ -72,7 +74,7 @@ export const DocumentControlsRow = ({ nodeInstanceId, portInstanceId, controlTyp
             return null
         }
 
-        return node.nodeConfiguration as NodePen.ValueListConfig
+        return getValueListConfig(node)
     })
 
     const colorSwatchConfig = useStore((state) => {
@@ -83,7 +85,7 @@ export const DocumentControlsRow = ({ nodeInstanceId, portInstanceId, controlTyp
             return null
         }
 
-        return node.nodeConfiguration as NodePen.ColorSwatchConfig
+        return getColorSwatchConfig(node)
     })
 
     const [internalLabel, setInternalLabel] = useState(currentLabel)

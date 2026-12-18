@@ -4,6 +4,7 @@ import { useFlag } from '@/hooks/useFlag'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { useCallbacks, useDispatch, useStore } from '@/store'
 import { saveDocument } from '@/store/utils/saveDocument'
+import { getLanguageLabel } from '@/utils/documents/getLanguageLabel'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 
 const ActiveDocumentControl = () => {
@@ -85,6 +86,7 @@ const ActiveDocumentControl = () => {
 
     const documentCollection = documentMeta?.collection?.name
     const documentOwner = documentMeta?.owner?.name ?? "Jack Grasshopper"
+    const documentLanguage = documentMeta?.language ? getLanguageLabel(documentMeta.language) : null
 
     return (
         <div className='np-flex np-items-center np-grow md:np-grow-0 np-h-12 np-rounded-full np-select-none np-pointer-events-auto'>
@@ -121,6 +123,13 @@ const ActiveDocumentControl = () => {
                                 Collection Name
                             </p>
                         </>) : null}
+                        {documentLanguage ? (
+                            <div className='np-h-3 np-px-0.5 np-mr-1 np-rounded-sm np-bg-dark np-flex np-items-center np-justify-center'>
+                                <p className='np-text-[10px] np-leading-none np-text-light np-font-panel np-font-[800] np-whitespace-nowrap'>
+                                    {documentLanguage}
+                                </p>
+                            </div>
+                        ) : null}
                         {documentOwner ? (<>
                             <div className='np-w-3 np-h-3 np-mr-1 np-rounded-sm np-bg-dark np-flex np-items-center np-justify-center'>
                                 <svg aria-hidden="true" fill={COLORS.LIGHT} viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" className='np-size-3'>

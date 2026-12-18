@@ -19,10 +19,13 @@ export const PanelResizeTargets = ({ node }: ResizeTargetsProps) => {
                 dx: 0,
                 dy: 0
             },
-            'input': {
-                dx: 0,
-                dy: next.dimensions.height / 2
-            },
+            // Grasshopper 2's Text Input has no input, and so no anchor for one.
+            ...('input' in next.inputs ? {
+                'input': {
+                    dx: 0,
+                    dy: next.dimensions.height / 2
+                }
+            } : {}),
             'output': {
                 dx: next.dimensions.width,
                 dy: next.dimensions.height / 2

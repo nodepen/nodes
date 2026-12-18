@@ -13,6 +13,7 @@ import { PanelDataTree } from './components/PanelDataTree'
 import { NodeInternalStateProvider, useNodeInternalState, useBuildNodeInternalState } from '../context/node-state'
 import { GenericNodeSkeleton } from '../generic-node/components'
 import { useIsEditable } from '@/hooks/useIsEditable'
+import { isReadOnlyPanel } from '@/utils/templates/getNodeTypeForTemplate'
 
 type PanelProps = {
     id: string
@@ -23,7 +24,7 @@ const Panel = ({ id, template }: PanelProps) => {
     // Subscribe to current node state
     const node = useStore((store) => store.document.nodes[id])
 
-    const isEditable = useIsEditable()
+    const isEditable = useIsEditable() && !isReadOnlyPanel(template)
 
     const internalState = useBuildNodeInternalState(id)
 
@@ -87,9 +88,9 @@ const Panel = ({ id, template }: PanelProps) => {
                         </>) : (<>
                             <PanelShadow node={node} />
                             <PanelBody node={node} />
-                            {node.sources['input'].length
+                            {node.sources['input']?.length
                                 ? <PanelDataTree node={node} onScrollStart={handleScrollStart} onScrollEnd={handleScrollEnd} />
-                                : <PanelInput node={node} isActive={isActive} onSubmit={handleSubmit} />
+                                : <PanelInput node={node} isActive={isActive} isEditable={isEditable} onSubmit={handleSubmit} />
                             }
                         </>)}
                     </g>

@@ -6,10 +6,14 @@ import type { NodeTemplate } from "@/types"
 export const ParameterLibrary = () => {
     const [primitiveParams, geometricParams, specialParams] = useStore((state) => {
         const specialParamGuids = [
-            COMPONENTS.NUMBER_SLIDER,
-            COMPONENTS.PANEL,
-            COMPONENTS.VALUE_LIST,
-            COMPONENTS.BOOLEAN_TOGGLE
+            COMPONENTS.GH.BOOLEAN_TOGGLE,
+            COMPONENTS.GH.NUMBER_SLIDER,
+            COMPONENTS.GH.PANEL,
+            COMPONENTS.GH.VALUE_LIST,
+            COMPONENTS.GHZ.BOOLEAN_TOGGLE,
+            COMPONENTS.GHZ.NUMBER_SLIDER,
+            COMPONENTS.GHZ.TEXT_INPUT,
+            COMPONENTS.GHZ.VALUE_LIST,
         ]
 
         const p: NodeTemplate[] = []

@@ -28,7 +28,7 @@ export const getNodeTypeForTemplate = (template?: NodePen.NodeTemplate): NodePen
         return 'cluster'
     }
 
-    if (template.guid === COMPONENTS.EXPRESSION) {
+    if (template.guid === COMPONENTS.GH.EXPRESSION) {
         return 'expression'
     }
 
@@ -39,31 +39,38 @@ export const getNodeTypeForTemplate = (template?: NodePen.NodeTemplate): NodePen
     switch (template.category.toLowerCase()) {
         case 'params': {
             switch (template.guid) {
-                case COMPONENTS.NUMBER_SLIDER: {
+                case COMPONENTS.GH.NUMBER_SLIDER:
+                case COMPONENTS.GHZ.NUMBER_SLIDER: {
                     return 'number-slider'
                 }
-                case COMPONENTS.MD_SLIDER: {
+                case COMPONENTS.GH.MD_SLIDER: {
                     return 'md-slider'
                 }
-                case COMPONENTS.GRAPH_MAPPER: {
+                case COMPONENTS.GH.GRAPH_MAPPER: {
                     return 'graph-mapper'
                 }
-                case COMPONENTS.PANEL: {
+                case COMPONENTS.GH.PANEL:
+                case COMPONENTS.GHZ.PANEL:
+                case COMPONENTS.GHZ.TEXT_INPUT: {
                     return 'panel'
                 }
-                case COMPONENTS.VALUE_LIST: {
+                case COMPONENTS.GH.VALUE_LIST:
+                case COMPONENTS.GHZ.VALUE_LIST: {
                     return 'value-list'
                 }
-                case COMPONENTS.BOOLEAN_TOGGLE: {
+                case COMPONENTS.GH.BOOLEAN_TOGGLE:
+                case COMPONENTS.GHZ.BOOLEAN_TOGGLE: {
                     return 'boolean-toggle'
                 }
-                case COMPONENTS.COLOR_SWATCH: {
+                case COMPONENTS.GH.COLOR_SWATCH:
+                case COMPONENTS.GHZ.COLOR_SWATCH: {
                     return 'color-swatch'
                 }
-                case COMPONENTS.GRADIENT: {
+                case COMPONENTS.GH.GRADIENT: {
                     return 'color-gradient'
                 }
-                case COMPONENTS.RELAY: {
+                case COMPONENTS.GH.RELAY:
+                case COMPONENTS.GHZ.RELAY: {
                     return 'relay'
                 }
                 default: {
@@ -80,4 +87,9 @@ export const getNodeTypeForTemplate = (template?: NodePen.NodeTemplate): NodePen
             return 'generic-node'
         }
     }
+}
+
+// GH2 panel is read-only
+export const isReadOnlyPanel = (template?: NodePen.NodeTemplate): boolean => {
+    return template?.guid === COMPONENTS.GHZ.PANEL
 }

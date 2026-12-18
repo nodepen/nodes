@@ -18,6 +18,7 @@ import { usePageSpaceToOverlaySpace } from '@/hooks'
 import { getNumberSliderPortTemplate } from '@/utils/templates/getGenericParameterDefinition'
 import { GenericNodeSkeleton } from '../generic-node/components'
 import { useIsEditable } from '@/hooks/useIsEditable'
+import { getNumberSliderConfig } from '@/utils/nodes/getNumberSliderConfig'
 
 type NumberSliderProps = {
     id: string
@@ -115,7 +116,7 @@ const NumberSlider = ({ id, template }: NumberSliderProps) => {
         return null
     }
 
-    const config = node.nodeConfiguration as NodePen.NumberSliderConfig
+    const config = getNumberSliderConfig(node)
 
     const s = 20
 

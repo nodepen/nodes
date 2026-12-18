@@ -6,7 +6,7 @@ import { getNodeTypeForTemplate } from './getNodeTypeForTemplate'
 import { getToggleDefaults } from './getToggleDefaults'
 import { getScriptNodeLanguage } from './getScriptNodeLanguage'
 import { getScriptNodeDefaults } from './getScriptNodeDefaults'
-import { DIMENSIONS } from '@/constants'
+import { COMPONENTS, DIMENSIONS } from '@/constants'
 import { createSingleValue } from '../data-trees/createSingleValue'
 import { createEmptyTree } from '../data-trees/createEmptyTree'
 
@@ -393,6 +393,16 @@ export const createInstance = (
             } as NodePen.PanelConfig
             node.sources['input'] = []
             node.values['input'] = createSingleValue('', 'string')
+
+            // Grasshopper 2's Text Input takes no wires: a panel with no input port, showing what it says.
+            if (template.guid === COMPONENTS.GHZ.TEXT_INPUT) {
+                delete node.inputs['input']
+                delete node.portConfigurations['input']
+                delete node.anchors['input']
+                delete node.sources['input']
+                delete node.values['input']
+                node.nodeConfiguration = { textContent: '', multilineData: false } as NodePen.PanelConfig
+            }
 
             break
         }

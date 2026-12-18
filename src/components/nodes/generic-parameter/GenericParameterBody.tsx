@@ -50,7 +50,7 @@ export const GenericParameterBody = ({ node, template }: GenericParameterBodyPro
 
         const [x, y] = pageSpaceToOverlaySpace(pageX + 6, pageY + 6)
 
-        if (template.guid === COMPONENTS.COLOR) {
+        if (template.guid === COMPONENTS.GH.COLOR) {
             apply((state) => {
                 state.registry.contextMenus[key] = {
                     position: { x, y },

@@ -50,7 +50,7 @@ export const getPortContextMenuButtons = (context: PortContextMenuContext): Port
                 enableSetLabel: true,
                 enableSetValue: supportedPrimitiveTypeNames.includes(typeName),
                 enablePickGeometry: supportedGeometricTypeNames.includes(typeName),
-                enablePickFile: node.templateId === COMPONENTS.FILE_PATH && !!useStore.getState().callbacks.onPickFile,
+                enablePickFile: node.templateId === COMPONENTS.GH.FILE_PATH && !!useStore.getState().callbacks.onPickFile,
                 enablePinInput: [...supportedPrimitiveTypeNames, ...supportedGeometricTypeNames, ...supportedSpecialTypeNames].includes(typeName),
                 enablePinOutput: true,
                 enableZoomToGeometry: false,

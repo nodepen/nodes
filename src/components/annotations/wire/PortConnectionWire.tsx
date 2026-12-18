@@ -45,8 +45,8 @@ const PortConnectionWire = ({ from, to }: PortConnectionWireProps): React.ReactE
             return
         }
 
-        // Create a relay
-        const template = useStore.getState().templates[COMPONENTS.RELAY]
+        const { templates } = useStore.getState()
+        const template = templates[COMPONENTS.GH.RELAY] ?? templates[COMPONENTS.GHZ.RELAY]
 
         if (!template) {
             console.log(`🐍 Could not find a template for the relay component`)

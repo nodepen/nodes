@@ -9,6 +9,7 @@ import { useDispatch, useStore } from '$'
 import { Dialog, ColorPicker } from '@/views/components'
 import { expireSolution } from '@/store/utils'
 import type { RGB } from '@/utils/color'
+import { getColorSwatchConfig } from '@/utils/nodes/getControlConfigs'
 
 type ColorSwatchContextMenuProps = {
     position: ContextMenu['position']
@@ -55,7 +56,7 @@ const ColorSwatchContextMenu = ({ position, context }: ColorSwatchContextMenuPro
         return null
     }
 
-    const config = node.nodeConfiguration as NodePen.ColorSwatchConfig
+    const config = getColorSwatchConfig(node)
 
     return (
         <>

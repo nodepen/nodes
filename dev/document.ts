@@ -1265,6 +1265,7 @@ const graphMapperDoc: NodePenDocument = {
     groups: {},
     meta: {
         name: 'Graph Mapper Test',
+        language: 'ghz'
     },
     controls: {
         input: {},
@@ -1549,4 +1550,4 @@ const unitTestsDoc: NodePenDocument = {
     }
 }
 
-export const doc = unitTestsDoc
+export const doc = graphMapperDoc

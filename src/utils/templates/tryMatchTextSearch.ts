@@ -43,7 +43,7 @@ const patterns = {
     point3d: new RegExp(`^${NUM},${NUM},${NUM}$`)
 }
 
-export const tryMatchTextSearch = (search: string): TemplateMatch | null => {
+export const tryMatchTextSearch = (search: string, language: NodePen.DocumentLanguage = 'gh'): TemplateMatch | null => {
     const s = search.trim()
 
     let m: RegExpMatchArray | null
@@ -51,12 +51,27 @@ export const tryMatchTextSearch = (search: string): TemplateMatch | null => {
     if ((m = s.match(patterns.panel))) {
         const textContent = m[1]
 
-        return {
-            type: 'panel',
-            templateId: COMPONENTS.PANEL,
-            config: {
-                textContent,
-                multilineData: false
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'panel',
+                    templateId: COMPONENTS.GH.PANEL,
+                    config: {
+                        textContent,
+                        multilineData: false
+                    }
+                }
+            }
+            case 'ghz': {
+                // Grasshopper 2's Panel holds no text: what says something is its Text Input.
+                return {
+                    type: 'panel',
+                    templateId: COMPONENTS.GHZ.TEXT_INPUT,
+                    config: {
+                        textContent,
+                        multilineData: false
+                    }
+                }
             }
         }
     }
@@ -64,12 +79,26 @@ export const tryMatchTextSearch = (search: string): TemplateMatch | null => {
     if ((m = s.match(patterns.panel2))) {
         const textContent = m[1]
 
-        return {
-            type: 'panel',
-            templateId: COMPONENTS.PANEL,
-            config: {
-                textContent,
-                multilineData: false
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'panel',
+                    templateId: COMPONENTS.GH.PANEL,
+                    config: {
+                        textContent,
+                        multilineData: false
+                    }
+                }
+            }
+            case 'ghz': {
+                return {
+                    type: 'panel',
+                    templateId: COMPONENTS.GHZ.TEXT_INPUT,
+                    config: {
+                        textContent,
+                        multilineData: false
+                    }
+                }
             }
         }
     }
@@ -78,10 +107,17 @@ export const tryMatchTextSearch = (search: string): TemplateMatch | null => {
         const x = Number.parseFloat(m[1] ?? '0')
         const y = Number.parseFloat(m[2] ?? '0')
 
-        return {
-            type: 'point',
-            templateId: COMPONENTS.POINT_PARAMETER,
-            value: [x, y, 0]
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'point',
+                    templateId: COMPONENTS.GH.POINT_PARAMETER,
+                    value: [x, y, 0]
+                }
+            }
+            case 'ghz': {
+                // Not yet supported
+            }
         }
     }
 
@@ -90,50 +126,85 @@ export const tryMatchTextSearch = (search: string): TemplateMatch | null => {
         const y = Number.parseFloat(m[2] ?? '0')
         const z = Number.parseFloat(m[3] ?? '0')
 
-        return {
-            type: 'point',
-            templateId: COMPONENTS.POINT_PARAMETER,
-            value: [x, y, z]
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'point',
+                    templateId: COMPONENTS.GH.POINT_PARAMETER,
+                    value: [x, y, z]
+                }
+            }
+            case 'ghz': {
+                // Not yet supported
+            }
         }
     }
 
     if ((m = s.match(patterns.addition))) {
         const value = m[1]
 
-        return {
-            type: 'addition',
-            templateId: COMPONENTS.ADDITION,
-            value
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'addition',
+                    templateId: COMPONENTS.GH.ADDITION,
+                    value
+                }
+            }
+            case 'ghz': {
+                // Not yet supported
+            }
         }
     }
 
     if ((m = s.match(patterns.subraction))) {
         const value = m[1]
 
-        return {
-            type: 'subtraction',
-            templateId: COMPONENTS.SUBTRACTION,
-            value
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'subtraction',
+                    templateId: COMPONENTS.GH.SUBTRACTION,
+                    value
+                }
+            }
+            case 'ghz': {
+                // Not yet supported
+            }
         }
     }
 
     if ((m = s.match(patterns.multiplication))) {
         const value = m[1]
 
-        return {
-            type: 'multiplication',
-            templateId: COMPONENTS.MULTIPLICATION,
-            value
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'multiplication',
+                    templateId: COMPONENTS.GH.MULTIPLICATION,
+                    value
+                }
+            }
+            case 'ghz': {
+                // Not yet supported
+            }
         }
     }
 
     if ((m = s.match(patterns.division))) {
         const value = m[1]
 
-        return {
-            type: 'division',
-            templateId: COMPONENTS.DIVISION,
-            value
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'division',
+                    templateId: COMPONENTS.GH.DIVISION,
+                    value
+                }
+            }
+            case 'ghz': {
+                // Not yet supported
+            }
         }
     }
 
@@ -143,14 +214,30 @@ export const tryMatchTextSearch = (search: string): TemplateMatch | null => {
         const max = Number.parseFloat(m[3])
         const precision = getMaxPrecision(m[1], m[2], m[3])
 
-        return {
-            type: 'number-slider',
-            templateId: COMPONENTS.NUMBER_SLIDER,
-            value: n.toFixed(precision),
-            config: {
-                min,
-                max,
-                precision
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'number-slider',
+                    templateId: COMPONENTS.GH.NUMBER_SLIDER,
+                    value: n.toFixed(precision),
+                    config: {
+                        min,
+                        max,
+                        precision
+                    }
+                }
+            }
+            case 'ghz': {
+                return {
+                    type: 'number-slider',
+                    templateId: COMPONENTS.GHZ.NUMBER_SLIDER,
+                    value: n.toFixed(precision),
+                    config: {
+                        min,
+                        max,
+                        precision
+                    }
+                }
             }
         }
     }
@@ -161,14 +248,30 @@ export const tryMatchTextSearch = (search: string): TemplateMatch | null => {
         const max = Number.parseFloat(m[2])
         const precision = getMaxPrecision(m[1], m[2])
 
-        return {
-            type: 'number-slider',
-            templateId: COMPONENTS.NUMBER_SLIDER,
-            value: n.toFixed(precision),
-            config: {
-                min,
-                max,
-                precision
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'number-slider',
+                    templateId: COMPONENTS.GH.NUMBER_SLIDER,
+                    value: n.toFixed(precision),
+                    config: {
+                        min,
+                        max,
+                        precision
+                    }
+                }
+            }
+            case 'ghz': {
+                return {
+                    type: 'number-slider',
+                    templateId: COMPONENTS.GHZ.NUMBER_SLIDER,
+                    value: n.toFixed(precision),
+                    config: {
+                        min,
+                        max,
+                        precision
+                    }
+                }
             }
         }
     }
@@ -177,11 +280,23 @@ export const tryMatchTextSearch = (search: string): TemplateMatch | null => {
         const n = Number.parseFloat(m[1])
         const config = decomposeNumber(m[1])
 
-        return {
-            type: 'number-slider',
-            templateId: COMPONENTS.NUMBER_SLIDER,
-            value: n.toFixed(config.precision),
-            config
+        switch (language) {
+            case 'gh': {
+                return {
+                    type: 'number-slider',
+                    templateId: COMPONENTS.GH.NUMBER_SLIDER,
+                    value: n.toFixed(config.precision),
+                    config
+                }
+            }
+            case 'ghz': {
+                return {
+                    type: 'number-slider',
+                    templateId: COMPONENTS.GHZ.NUMBER_SLIDER,
+                    value: n.toFixed(config.precision),
+                    config
+                }
+            }
         }
     }
 

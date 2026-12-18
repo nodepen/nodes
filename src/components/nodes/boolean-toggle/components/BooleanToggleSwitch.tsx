@@ -5,6 +5,7 @@ import { useNodeInternalState } from '../../context/node-state'
 import { useDraggableNode, useSelectableNode } from '../../hooks'
 import { useIsEditable } from '@/hooks/useIsEditable'
 import { useCallback } from 'react'
+import { getBooleanToggleConfig } from '@/utils/nodes/getControlConfigs'
 
 const { NODE_INTERNAL_PADDING, BOOLEAN_TOGGLE_SWITCH_SIZE } = DIMENSIONS
 
@@ -26,7 +27,7 @@ export const BooleanToggleSwitch = ({ node, onClick }: BooleanToggleSwitchProps)
     }, [onClick, isEditable])
 
     const { dimensions, instanceId: id } = node
-    const { value } = node.nodeConfiguration as NodePen.BooleanToggleConfig
+    const { value } = getBooleanToggleConfig(node)
 
     const size = BOOLEAN_TOGGLE_SWITCH_SIZE
     const x = position.x + dimensions.width - (NODE_INTERNAL_PADDING * 2) - size
