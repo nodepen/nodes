@@ -18,9 +18,9 @@ module.exports = {
       "warn-2": "#E3AF71",
     },
     fontFamily: {
-      'sans': ['Barlow', 'ui-sans-serif'],
-      'mono': ['Overpass Mono', 'monospace'],
-      'panel': ['Overpass']
+      'sans': ['"NodePen Sans"', 'ui-sans-serif'],
+      'mono': ['"NodePen Mono"', 'monospace'],
+      'panel': ['"NodePen Panel"', 'ui-sans-serif']
     },
     extend: {
       animation: {

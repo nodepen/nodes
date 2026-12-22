@@ -158,8 +158,7 @@ const NodesAppInternal = React.memo(({ children }: React.PropsWithChildren<{}>) 
 
     return (<InterfacePanelCallbacksProvider>
         <div
-            id="np-app-root"
-            className="np-w-full np-h-full np-relative np-overflow-hidden no-drag"
+            className="np-root np-w-full np-h-full np-relative np-overflow-hidden no-drag"
             ref={canvasRootRef}
             onDragStart={(e) => e.preventDefault()}
         >

@@ -3,24 +3,27 @@
 @tailwind utilities;
 
 @font-face {
-    font-family: Barlow;
+    font-family: "NodePen Sans";
     font-style: normal;
-    font-weight: 400;
-    src: url('assets/barlow-semibold.ttf');
+    font-weight: 600;
+    font-display: swap;
+    src: url('assets/barlow-semibold.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: Overpass;
+    font-family: "NodePen Panel";
     font-style: normal;
-    font-weight: 800;
-    src: url('assets/overpass-bold.ttf');
+    font-weight: 700;
+    font-display: swap;
+    src: url('assets/overpass-bold.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: Overpass Mono;
+    font-family: "NodePen Mono";
     font-style: normal;
-    font-weight: 800;
-    src: url('assets/overpassmono-bold.ttf');
+    font-weight: 700;
+    font-display: swap;
+    src: url('assets/overpassmono-bold.woff2') format('woff2');
 }
 
 @keyframes sparkle-march {
@@ -39,7 +42,10 @@
 
 /* One ray darts in to touch the circle, then returns, then holds until its turn comes again. */
 @keyframes agent-icon-ray-thinking {
-    0%, 25%, 100% {
+
+    0%,
+    25%,
+    100% {
         transform: translate(0, 0);
     }
 
@@ -50,7 +56,9 @@
 
 /* A ray's group eases in to touch the circle, then eases back out, with no hold in between. */
 @keyframes agent-icon-ray-idle {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translate(0, 0);
     }
 
@@ -63,29 +71,29 @@
     --np-active-menu-height: 100%;
 }
 
-#np-app-root .no-scrollbar {
+.np-root .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
 
-#np-app-root .no-scrollbar::-webkit-scrollbar {
+.np-root .no-scrollbar::-webkit-scrollbar {
     display: none;
 }
 
-#np-app-root .no-focus:focus {
+.np-root .no-focus:focus {
     outline: none;
 }
 
-#np-app-root.no-drag {
+.np-root.no-drag {
     user-select: none;
     -webkit-user-drag: none;
 }
 
-#np-app-root .no-drag {
+.np-root .no-drag {
     user-select: none;
     -webkit-user-drag: none;
 }
 
-#np-app-root input:focus {
+.np-root input:focus {
     outline: 1px solid #7bbfa5;
 }
